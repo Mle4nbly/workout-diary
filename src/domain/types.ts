@@ -33,3 +33,9 @@ export type Workout = {
   exercises: WorkoutExercise[],
   note?: string,
 }
+
+export type RpeSummary = {
+  max: number,
+  min: number,
+  avg: number,
+}
