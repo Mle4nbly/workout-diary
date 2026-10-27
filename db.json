@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/json-server/schema.json",
+  "exercises": [
+    { "id": "1", "name": "Жим лёжа", "muscleGroupId": "1" },
+    { "id": "2", "name": "Присед", "muscleGroupId": "2" }
+  ],
+  "workouts": []
+}
