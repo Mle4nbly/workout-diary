@@ -44,18 +44,18 @@ describe('findBestSet', () => {
 
 describe('findLastPerfomance', () => {
   it('Возвращает упражнение из последней тренировки, в которой оно было', () => {
-    expect(findLastPerformance(workouts, 1)).toBe(workouts[2].exercises[0]);
+    expect(findLastPerformance(workouts, '1')).toBe(workouts[2].exercises[0]);
   });
 
   it('Возвращает упражнение из последней тренировки, даже если она не последняя в массиве', () => {
-    expect(findLastPerformance(workouts, 2)).toBe(workouts[1].exercises[0]);
+    expect(findLastPerformance(workouts, '2')).toBe(workouts[1].exercises[0]);
   });
 
   it('Возвращает null, если тренировка с таким упражнением не была найдена', () => {
-    expect(findLastPerformance(workouts, 3)).toBeNull();
+    expect(findLastPerformance(workouts, '3')).toBeNull();
   });
 
   it('Возвращает null, если массив с тренировками пуст', () => {
-    expect(findLastPerformance([], 1)).toBeNull();
+    expect(findLastPerformance([], '1')).toBeNull();
   });
 })
