@@ -1,8 +1,21 @@
 {
-  "$schema": "./node_modules/json-server/schema.json",
   "exercises": [
-    { "id": "1", "name": "Жим лёжа", "muscleGroupId": "1" },
-    { "id": "2", "name": "Присед", "muscleGroupId": "2" }
+    {
+      "id": "1",
+      "name": "Жим лёжа",
+      "muscleGroupId": "chest"
+    },
+    {
+      "id": "2",
+      "name": "Присед",
+      "muscleGroupId": "legs"
+    },
+    {
+      "name": "Жим лежа в наклоне",
+      "muscleGroupId": "chest",
+      "id": "7bK56DCsZrA"
+    }
   ],
-  "workouts": []
+  "workouts": [],
+  "$schema": "./node_modules/json-server/schema.json"
 }

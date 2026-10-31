@@ -16,3 +16,30 @@
     }
   }
 }
+
+.exercises-list {
+  padding: 0 1rem;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+.exercise-form {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+
+  width: fit-content;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+}
+
+.field-error {
+  color: rgb(255, 40, 40);
+}

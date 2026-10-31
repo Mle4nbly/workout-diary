@@ -1,6 +1,6 @@
 export type MuscleGroup = {
-  id: string,
-  name: 'legs' | 'back' | 'arms' | 'chest' | 'core',
+  id: 'legs' | 'back' | 'arms' | 'chest' | 'core',
+  name: string,
 }
 
 export type Rpe = 6 | 7 | 8 | 9 | 10;

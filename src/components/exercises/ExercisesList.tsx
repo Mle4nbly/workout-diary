@@ -1,12 +1,10 @@
 import type { Exercise } from "../../domain/types"
-import { Link } from "react-router"
+import { ExerciseItem } from "./ExerciseItem"
 
 export const ExercisesList = ({ exercises }: { exercises: Exercise[] }) => {
   return (
     <ul className="exercises-list">
-      {exercises.map(({ id, name }) => <li key={id}>
-        <Link to={`/exercises/${id}`}>{name}</Link>
-      </li>)}
+      {exercises.map((exercise) => <ExerciseItem key={exercise.id} exercise={exercise}/>)}
     </ul>
   )
 }

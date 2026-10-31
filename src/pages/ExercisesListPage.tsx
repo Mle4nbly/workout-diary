@@ -1,8 +1,9 @@
+import { ExerciseForm } from "../components/exercises/ExerciseForm";
 import { ExercisesList } from "../components/exercises/ExercisesList";
 import { useExercises } from "../hooks/useExercises"
 
 export const ExercisesListPage = () => {
-  const { exercises, loading, error } = useExercises();
+  const { exercises, loading, error, addExercise } = useExercises();
 
   let content;
 
@@ -16,6 +17,8 @@ export const ExercisesListPage = () => {
 
   return (
     <section className="exercises-section">
+      <h1>Список упражнений</h1>
+      <ExerciseForm onSubmit={addExercise}/>
       {content}
     </section>
   )

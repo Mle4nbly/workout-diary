@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Exercise } from "../domain/types";
-import { getExercises } from "../api/exercises";
+import { getExercises, createExercise } from "../api/exercises";
 
 export const useExercises = () => {
   const [exercises, setExercises] = useState<Exercise[]>([]);
+
   const [loading, setLoading] = useState(true);
+
   const [error, setError] = useState<string | null>(null);
 
   const loadExercises = useCallback((signal?: AbortSignal) => {
@@ -29,6 +31,10 @@ export const useExercises = () => {
       })
   }, [])
 
+  const addExercise = (data: Omit<Exercise, 'id'>) => {
+    return createExercise(data);
+  }
+
   useEffect(() => {
     const controller = new AbortController();
 
@@ -37,5 +43,5 @@ export const useExercises = () => {
     return () => controller.abort();
   }, [loadExercises])
 
-  return { exercises, loading, error };
+  return { exercises, loading, error, addExercise };
 }
