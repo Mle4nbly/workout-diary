@@ -3,13 +3,16 @@ import { ExercisesList } from "../components/exercises/ExercisesList";
 import { useExercises } from "../hooks/useExercises"
 
 export const ExercisesListPage = () => {
-  const { exercises, loading, error, addExercise } = useExercises();
+  const { exercises, loading, error, addExercise, reload } = useExercises();
 
   let content;
 
   if (loading) content = <p>Загрузка...</p>;
   
-  else if (error) content = <p role="alert">Ошибка: {error}</p>;
+  else if (error) content = <div className="error-container">
+    <p role="alert">Ошибка: {error}</p>
+    <button className="btn btn-error" onClick={reload}>Повторить</button>
+  </div>;
   
   else if (!exercises.length) content = <p>Справочник пуст</p>;
   

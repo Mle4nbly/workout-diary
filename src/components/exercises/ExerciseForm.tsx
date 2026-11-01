@@ -8,9 +8,9 @@ const validate = (name: string, muscleGroup: MuscleGroup['id'] | '') => {
     muscleGroup: string | null,
   } = { name: null, muscleGroup: null };
 
-  if (!name.trim()) fieldErrors.name = 'Обязательное поле'
+  if (!name.trim()) fieldErrors.name = 'Обязательное поле';
 
-  if (!muscleGroup) fieldErrors.muscleGroup = 'Выберите группу мышц'
+  if (!muscleGroup) fieldErrors.muscleGroup = 'Выберите группу мышц';
 
   return fieldErrors;
 }
@@ -60,7 +60,7 @@ export const ExerciseForm = ({ onSubmit }: {
 
   return (
     <form noValidate className="exercise-form" onSubmit={(e) => handleSubmit(e)}>
-      {submitError && <div role="alert" className="submit-error">{submitError}</div>}
+      {submitError && <div role="alert" className="error-container">{submitError}</div>}
       <div className="form-group">
         <label htmlFor="name">Название</label>
         <div className="input-field">
@@ -74,7 +74,7 @@ export const ExerciseForm = ({ onSubmit }: {
             aria-describedby={fieldErrors?.name ? 'name-error' : undefined}
           />
         </div>
-        {fieldErrors?.name && <div role="alert" id="name-error" className="field-error">{fieldErrors.name}</div>}
+        {fieldErrors?.name && <div role="alert" id="name-error" className="error-container">{fieldErrors.name}</div>}
       </div>
       <div className="form-group">
         <label htmlFor="muscle-group">Группа мышц</label>
@@ -91,7 +91,7 @@ export const ExerciseForm = ({ onSubmit }: {
             {MUSCLE_GROUPS.map((group) => <option key={group.id} value={group.id}>{group.name}</option>)}
           </select>
         </div>
-        {fieldErrors?.muscleGroup && <div role="alert" id="muscle-group-error" className="field-error">{fieldErrors.muscleGroup}</div>}
+        {fieldErrors?.muscleGroup && <div role="alert" id="muscle-group-error" className="error-container">{fieldErrors.muscleGroup}</div>}
       </div>
       <button disabled={creating} className="btn">{creating ? 'Создание...' : 'Создать'}</button>
     </form>

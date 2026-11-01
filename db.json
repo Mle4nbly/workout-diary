@@ -14,6 +14,11 @@
       "name": "Жим лежа в наклоне",
       "muscleGroupId": "chest",
       "id": "7bK56DCsZrA"
+    },
+    {
+      "name": "Болгарские выпады",
+      "muscleGroupId": "legs",
+      "id": "KgkMS0QrNMo"
     }
   ],
   "workouts": [],
