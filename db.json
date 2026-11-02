@@ -1,24 +1,14 @@
 {
   "exercises": [
     {
-      "id": "1",
-      "name": "Жим лёжа",
-      "muscleGroupId": "chest"
-    },
-    {
-      "id": "2",
-      "name": "Присед",
-      "muscleGroupId": "legs"
-    },
-    {
-      "name": "Жим лежа в наклоне",
+      "name": "Жим лежа",
       "muscleGroupId": "chest",
-      "id": "7bK56DCsZrA"
+      "id": "02tU1jVOOpA"
     },
     {
-      "name": "Болгарские выпады",
+      "name": "Присед",
       "muscleGroupId": "legs",
-      "id": "KgkMS0QrNMo"
+      "id": "qd4TdzQEy1Q"
     }
   ],
   "workouts": [],

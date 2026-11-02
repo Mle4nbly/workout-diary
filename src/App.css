@@ -18,11 +18,20 @@
 }
 
 .exercises-list {
+  display: flex;
+  flex-direction: column;
+
   padding: 0 1rem;
+  gap: .25rem;
 
   a {
     color: inherit;
     text-decoration: none;
+  }
+
+  li {
+    display: flex;
+    gap: 1rem;
   }
 }
 

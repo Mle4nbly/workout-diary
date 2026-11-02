@@ -3,7 +3,7 @@ import { ExercisesList } from "../components/exercises/ExercisesList";
 import { useExercises } from "../hooks/useExercises"
 
 export const ExercisesListPage = () => {
-  const { exercises, loading, error, addExercise, reload } = useExercises();
+  const { exercises, loading, error, addExercise, reload, removeExercise } = useExercises();
 
   let content;
 
@@ -16,7 +16,7 @@ export const ExercisesListPage = () => {
   
   else if (!exercises.length) content = <p>Справочник пуст</p>;
   
-  else content = <ExercisesList exercises={exercises}/>;
+  else content = <ExercisesList exercises={exercises} onDelete={removeExercise}/>;
 
   return (
     <section className="exercises-section">

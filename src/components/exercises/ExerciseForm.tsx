@@ -23,7 +23,7 @@ export const ExerciseForm = ({ onSubmit }: {
   const [submitted, setSubmitted] = useState(false);
 
   const [creating, setCreating] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -33,7 +33,7 @@ export const ExerciseForm = ({ onSubmit }: {
     const validationErrors = validate(nameValue, muscleGroupValue);
 
     if (!validationErrors.name && !validationErrors.muscleGroup) {
-      setSubmitError(null);
+      setError(null);
       setCreating(true);
 
       onSubmit({ name: nameValue.trim(), muscleGroupId: muscleGroupValue as MuscleGroup['id']})
@@ -44,11 +44,11 @@ export const ExerciseForm = ({ onSubmit }: {
         })
         .catch((error) => {
           if (error instanceof Error) {
-            setSubmitError(error.message);
+            setError(error.message);
             return;
           }
 
-          setSubmitError('Неизвестная ошибка');
+          setError('Неизвестная ошибка');
         })
         .finally(() => {
           setCreating(false);
@@ -60,7 +60,7 @@ export const ExerciseForm = ({ onSubmit }: {
 
   return (
     <form noValidate className="exercise-form" onSubmit={(e) => handleSubmit(e)}>
-      {submitError && <div role="alert" className="error-container">{submitError}</div>}
+      {error && <div role="alert" className="error-container">{error}</div>}
       <div className="form-group">
         <label htmlFor="name">Название</label>
         <div className="input-field">

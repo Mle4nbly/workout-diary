@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Exercise } from "../domain/types";
-import { getExercises, createExercise } from "../api/exercises";
+import { getExercises, createExercise, deleteExercise } from "../api/exercises";
 
 export const useExercises = () => {
   const [exercises, setExercises] = useState<Exercise[]>([]);
@@ -34,7 +34,7 @@ export const useExercises = () => {
   }, [])
 
   const reload = () => {
-    abortRef?.current?.abort();
+    abortRef.current?.abort();
 
     const controller = new AbortController();
     abortRef.current = controller;
@@ -50,6 +50,12 @@ export const useExercises = () => {
     });
   }
 
+  const removeExercise = (exerciseId: Exercise['id']) => {
+    return deleteExercise(exerciseId).then(() => {
+      setExercises((prev) => prev.filter((exercise) => exercise.id !== exerciseId));
+    })
+  }
+
   useEffect(() => {
     const controller = new AbortController();
     abortRef.current = controller;
@@ -59,5 +65,5 @@ export const useExercises = () => {
     return () => abortRef?.current?.abort();
   }, [loadExercises])
 
-  return { exercises, loading, error, addExercise, reload };
+  return { exercises, loading, error, addExercise, reload, removeExercise };
 }
