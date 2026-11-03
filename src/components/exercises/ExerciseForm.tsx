@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { Exercise, MuscleGroup } from "../../domain/types";
 import { MUSCLE_GROUPS } from "../../domain/muscleGroups";
 
@@ -15,14 +15,19 @@ const validate = (name: string, muscleGroup: MuscleGroup['id'] | '') => {
   return fieldErrors;
 }
 
-export const ExerciseForm = ({ onSubmit }: { 
-  onSubmit: (data: Omit<Exercise, 'id'>) => Promise<unknown>
+export const ExerciseForm = ({ onSubmit, onClose, initValues, submitLabel }: {
+  onSubmit: (data: Omit<Exercise, 'id'>) => Promise<unknown>;
+  onClose?: () => void;
+  submitLabel: string;
+  initValues?: Omit<Exercise, 'id'>;
 }) => {
-  const [nameValue, setNameValue] = useState('');
-  const [muscleGroupValue, setMuscleGroupValue] = useState<MuscleGroup['id'] | ''>('')
+  const id = useId();
+
+  const [nameValue, setNameValue] = useState(initValues ? initValues.name : '');
+  const [muscleGroupValue, setMuscleGroupValue] = useState<MuscleGroup['id'] | ''>(initValues ? initValues.muscleGroupId : '')
   const [submitted, setSubmitted] = useState(false);
 
-  const [creating, setCreating] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
@@ -34,7 +39,7 @@ export const ExerciseForm = ({ onSubmit }: {
 
     if (!validationErrors.name && !validationErrors.muscleGroup) {
       setError(null);
-      setCreating(true);
+      setLoading(true);
 
       onSubmit({ name: nameValue.trim(), muscleGroupId: muscleGroupValue as MuscleGroup['id']})
         .then(() => {
@@ -51,7 +56,7 @@ export const ExerciseForm = ({ onSubmit }: {
           setError('Неизвестная ошибка');
         })
         .finally(() => {
-          setCreating(false);
+          setLoading(false);
         })
     }
   }
@@ -62,38 +67,41 @@ export const ExerciseForm = ({ onSubmit }: {
     <form noValidate className="exercise-form" onSubmit={(e) => handleSubmit(e)}>
       {error && <div role="alert" className="error-container">{error}</div>}
       <div className="form-group">
-        <label htmlFor="name">Название</label>
+        <label htmlFor={`${id}-exercise-name`}>Название</label>
         <div className="input-field">
           <input 
-            id="name" 
-            name="name" 
+            id={`${id}-exercise-name`}
+            name={`${id}-exercise-name`}
             type="text" 
             value={nameValue} 
             onChange={(e) => setNameValue(e.target.value)}
             aria-invalid={Boolean(fieldErrors?.name)}
-            aria-describedby={fieldErrors?.name ? 'name-error' : undefined}
+            aria-describedby={fieldErrors?.name ? `${id}-exercise-name-error` : undefined}
           />
         </div>
-        {fieldErrors?.name && <div role="alert" id="name-error" className="error-container">{fieldErrors.name}</div>}
+        {fieldErrors?.name && <div role="alert" id={`${id}-exercise-name-error`} className="error-container">{fieldErrors.name}</div>}
       </div>
       <div className="form-group">
-        <label htmlFor="muscle-group">Группа мышц</label>
+        <label htmlFor={`${id}-muscle-group`}>Группа мышц</label>
         <div className="select-field">
           <select 
-            id="muscle-group" 
-            name="muscle-group"
+            id={`${id}-muscle-group`}
+            name={`${id}-muscle-group`}
             value={muscleGroupValue}
             onChange={(e) => setMuscleGroupValue(e.target.value as MuscleGroup['id'])}
             aria-invalid={Boolean(fieldErrors?.muscleGroup)}
-            aria-describedby={fieldErrors?.muscleGroup ? 'muscle-group-error' : undefined}
+            aria-describedby={fieldErrors?.muscleGroup ? `${id}-muscle-group-error` : undefined}
           >
             <option value="">Выберите группу</option>
             {MUSCLE_GROUPS.map((group) => <option key={group.id} value={group.id}>{group.name}</option>)}
           </select>
         </div>
-        {fieldErrors?.muscleGroup && <div role="alert" id="muscle-group-error" className="error-container">{fieldErrors.muscleGroup}</div>}
+        {fieldErrors?.muscleGroup && <div role="alert" id={`${id}-muscle-group-error`} className="error-container">{fieldErrors.muscleGroup}</div>}
       </div>
-      <button disabled={creating} className="btn">{creating ? 'Создание...' : 'Создать'}</button>
+      <div className="form-actions">
+        <button disabled={loading} className="btn btn-submit">{loading ? 'Сохранение...' : submitLabel}</button>
+        {onClose && <button disabled={loading} onClick={onClose} type="button" className="btn btn-cancel">Отменить</button>}
+      </div>
     </form>
   )
 }

@@ -3,7 +3,7 @@ import { ExercisesList } from "../components/exercises/ExercisesList";
 import { useExercises } from "../hooks/useExercises"
 
 export const ExercisesListPage = () => {
-  const { exercises, loading, error, addExercise, reload, removeExercise } = useExercises();
+  const { exercises, loading, error, addExercise, reload, removeExercise, editExercise } = useExercises();
 
   let content;
 
@@ -16,12 +16,12 @@ export const ExercisesListPage = () => {
   
   else if (!exercises.length) content = <p>Справочник пуст</p>;
   
-  else content = <ExercisesList exercises={exercises} onDelete={removeExercise}/>;
+  else content = <ExercisesList exercises={exercises} onDelete={removeExercise} onEdit={editExercise}/>;
 
   return (
     <section className="exercises-section">
       <h1>Список упражнений</h1>
-      <ExerciseForm onSubmit={addExercise}/>
+      <ExerciseForm submitLabel="Создать" onSubmit={addExercise}/>
       {content}
     </section>
   )

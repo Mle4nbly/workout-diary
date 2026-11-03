@@ -38,7 +38,7 @@
 .exercise-form {
   display: flex;
   flex-direction: column;
-  gap: .75rem;
+  gap: .5rem;
 
   width: fit-content;
 }
@@ -46,6 +46,11 @@
 .form-group {
   display: flex;
   flex-direction: column;
+  gap: .25rem;
+}
+
+.form-actions {
+  display: flex;
   gap: .25rem;
 }
 

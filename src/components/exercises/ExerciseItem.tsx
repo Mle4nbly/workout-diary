@@ -2,10 +2,17 @@ import { Link } from "react-router";
 import { getMuscleGroupName } from "../../domain/muscleGroups";
 import type { Exercise } from "../../domain/types";
 import { useState } from "react";
+import { ExerciseForm } from "./ExerciseForm";
 
-export const ExerciseItem = ({ exercise, onDelete }: { exercise: Exercise, onDelete: (exerciseId: Exercise['id']) => Promise<unknown> }) => {
+export const ExerciseItem = ({ exercise, onDelete, onEdit }: { 
+  exercise: Exercise, 
+  onDelete: (exerciseId: Exercise['id']) => Promise<unknown>, 
+  onEdit: (exerciseId: Exercise['id'], data: Omit<Exercise, 'id'>) => Promise<unknown>
+}) => {
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(null);
+
+  const [isEditing, setIsEditing] = useState(false);
 
   const { id, name, muscleGroupId } = exercise;
 
@@ -31,11 +38,29 @@ export const ExerciseItem = ({ exercise, onDelete }: { exercise: Exercise, onDel
       })
   }
 
+  const handleEdit = (data: Omit<Exercise, 'id'>) => {
+    return onEdit(id, data).then(() => {
+      setIsEditing(false);
+    });
+  }
+
   return (
     <li>
-      <Link to={`/exercises/${id}`}>{name} ({getMuscleGroupName(muscleGroupId)})</Link>
-      <button aria-label={`Удалить ${name}`} disabled={loading} onClick={handleDelete} className="btn btn-delete">{loading ? 'Удаление...' : 'Удалить'}</button>
-      {error && <div className="error-container" role="alert" >{error}</div>}
+      {
+        isEditing 
+        ? <ExerciseForm 
+          onSubmit={handleEdit}
+          initValues={exercise}
+          submitLabel="Сохранить"
+          onClose={() => setIsEditing(false)}
+        />
+        : <>
+          <Link to={`/exercises/${id}`}>{name} ({getMuscleGroupName(muscleGroupId)})</Link>
+          <button aria-label={`Редактировать ${name}`} onClick={() => setIsEditing(true)} className="btn btn-edit">Редактировать</button>
+          <button aria-label={`Удалить ${name}`} disabled={loading} onClick={handleDelete} className="btn btn-delete">{loading ? 'Удаление...' : 'Удалить'}</button>
+          {error && <div className="error-container" role="alert" >{error}</div>}
+        </>
+      }
     </li>
   )
 }
