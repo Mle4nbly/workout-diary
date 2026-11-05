@@ -35,7 +35,7 @@ export const ExerciseItem = ({ exercise, onDelete, onEdit }: {
         };
 
         setError('Неизвестная ошибка');
-      })
+      });
   }
 
   const handleEdit = (data: Omit<Exercise, 'id'>) => {
