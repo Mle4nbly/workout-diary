@@ -23,7 +23,10 @@ export const summarizeRpe = (sets: WorkoutSet[]): RpeSummary | null => {
 export const findBestSet = (sets: WorkoutSet[]): WorkoutSet | null => {
   if (sets.length) {
     return sets.reduce((prev, set) => {
-      if (prev.weight !== set.weight) return prev.weight > set.weight ? prev : set;
+      if (prev.weight !== set.weight) {
+        if (prev.weight == undefined || set.weight == undefined) return prev.weight !== undefined ? prev : set;
+        return prev.weight > set.weight ? prev : set
+      };
       if (prev.reps !== set.reps) return prev.reps > set.reps ? prev : set;
       if (prev.rpe && set.rpe) return prev.rpe < set.rpe ? prev : set;
       if (prev.rpe || set.rpe) return prev.rpe ? prev : set;
@@ -42,7 +45,7 @@ export const findLastPerformance = (workouts: Workout[], exerciseId: Exercise['i
   
   if (workoutsWithExercise.length) {
     const latest = workoutsWithExercise.reduce((prev, workout) => {
-      if (Date.parse(prev.date) > Date.parse(workout.date)) return prev;
+      if (Date.parse(prev.startedAt) > Date.parse(workout.startedAt)) return prev;
 
       return workout;
     })

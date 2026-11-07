@@ -14,7 +14,7 @@ export type Exercise = {
 
 export type WorkoutSet = {
   id: string,
-  weight: number,
+  weight?: number,
   reps: number,
   rpe?: Rpe,
   note?: string, 
@@ -29,8 +29,10 @@ export type WorkoutExercise = {
 
 export type Workout = {
   id: string,
-  date: string,
+  name: string,
   exercises: WorkoutExercise[],
+  startedAt: string,
+  finishedAt?: string,
   note?: string,
 }
 

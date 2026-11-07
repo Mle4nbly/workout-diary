@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { findBestSet, findLastPerformance, summarizeRpe } from './stats';
-import { identicalSets, mixedSets, noRpeSets, sameWeightAndRepsSets, sameWeightSets, workouts } from './fixtures';
+import { identicalSets, mixedSets, noRpeSets, sameWeightAndRepsSets, sameWeightSets, setsWithoutWeight, someSetsWithoutWeight, workouts } from './fixtures';
 
 describe('summarizeRpe', () => {
   it('Считает min, max и avg только по подходам с RPE', () => {
@@ -21,8 +21,16 @@ describe('summarizeRpe', () => {
 });
 
 describe('findBestSet', () => {
+  it('Возвращает подход с весом, если другие подходы были без веса', () => {
+    expect(findBestSet(someSetsWithoutWeight)).toBe(someSetsWithoutWeight[1])
+  })
+
   it('Возвращает подход с большим весом', () => {
     expect(findBestSet(mixedSets)).toBe(mixedSets[1]);
+  });
+
+  it('Возвращает подход с большими повторениями для подходов без веса', () => {
+    expect(findBestSet(setsWithoutWeight)).toBe(setsWithoutWeight[0]);
   });
 
   it('Возвращает подход с большими повторениями для подходов с одинаковым весом', () => {
