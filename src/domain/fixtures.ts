@@ -49,7 +49,7 @@ export const workouts: Workout[] = [
     name: 'Тренировка 1',
     exercises: [
       {
-        id: '1',
+        id: '3',
         exerciseId: "1",
         sets: [{ id: '1', weight: 70, reps: 8, rpe: 8 }],
       },
@@ -80,6 +80,7 @@ export const workouts: Workout[] = [
         sets: [
           { id: '3', weight: 72.5, reps: 6, rpe: 9 },
           { id: '4', weight: 72.5, reps: 5, rpe: 10 },
+          { id: '5', weight: 72.5, reps: 5, rpe: 10 },
         ],
       },
       {
