@@ -68,7 +68,6 @@ export const workouts: Workout[] = [
       },
     ],
     startedAt: '2026-10-20T10:00:00Z',
-    finishedAt: '2026-10-20T12:00:00Z',
   },
   {
     id: '3',

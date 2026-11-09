@@ -8,8 +8,9 @@ export const addSet = (workout: Workout, workoutExerciseId: WorkoutExercise['id'
           ...exercise, 
           sets: [...exercise.sets, workoutSet] 
         } 
-      : exercise),
-})
+      : exercise
+    ),
+});
 
 export const removeSet = (workout: Workout, workoutExerciseId: WorkoutExercise['id'], workoutSetId: WorkoutSet['id']): Workout => ({
   ...workout,
@@ -19,5 +20,46 @@ export const removeSet = (workout: Workout, workoutExerciseId: WorkoutExercise['
           ...exercise, 
           sets: exercise.sets.filter((workoutSet) => workoutSet.id !== workoutSetId) 
         } 
-      : exercise)
+      : exercise
+    ),
 });
+
+export const editSet = (workout: Workout, workoutExerciseId: WorkoutExercise['id'], workoutSet: WorkoutSet): Workout => ({
+  ...workout,
+  exercises: workout.exercises.map((exercise) => 
+    exercise.id === workoutExerciseId
+      ? {
+          ...exercise,
+          sets: exercise.sets.map((set) => set.id === workoutSet.id ? workoutSet : set)
+        }
+      : exercise
+    ),
+});
+
+export const addExercise = (workout: Workout, workoutExercise: WorkoutExercise): Workout => ({
+  ...workout,
+  exercises: [...workout.exercises, workoutExercise],
+});
+
+export const removeExercise = (workout: Workout, exerciseId: WorkoutExercise['id']): Workout => ({
+  ...workout,
+  exercises: workout.exercises.filter((exercise) => exercise.id !== exerciseId),
+});
+
+export const editExerciseNote = (workout: Workout, workoutExerciseId: WorkoutExercise['id'], note: WorkoutExercise['note']): Workout => ({
+  ...workout,
+  exercises: workout.exercises.map((exercise) => 
+    exercise.id === workoutExerciseId 
+      ? {...exercise, note}
+      : exercise
+    ),
+});
+
+export const editWorkout = (workout: Workout, workoutData: Partial<Omit<Workout, 'id' | 'exercises'>>): Workout => ({
+  ...workout,
+  ...workoutData,
+});
+
+export const finishWorkout = (workout: Workout, finishedAt: string): Workout => (
+  !workout.finishedAt ? {...workout, finishedAt} : workout
+);

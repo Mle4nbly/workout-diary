@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { addSet, removeSet } from './workout';
+import { addExercise, addSet, editExerciseNote, editSet, editWorkout, finishWorkout, removeExercise, removeSet } from './workout';
 import { workouts } from './fixtures';
+import type { Workout, WorkoutExercise, WorkoutSet } from './types';
 
 describe('addSet', () => {
   it('После добавления подход добавляется в конец', () => {
@@ -24,8 +25,8 @@ describe('addSet', () => {
     addSet(workouts[2], '4', { id: '1', reps: 12 });
 
     expect(workouts[2].exercises[1].sets.length).toBe(setsCount);
-  })
-})
+  });
+});
 
 describe('removeSet', () => {
   it('Подход исчезает из нужного упражнения, а остальные подходы остаются', () => {
@@ -49,4 +50,124 @@ describe('removeSet', () => {
 
     expect(workouts[2].exercises[0].sets.length).toBe(setsCount);
   });
-})
+});
+
+describe('editSet', () => {
+  it('Редактируемый подход заменяется на новый', () => {
+    const setData: WorkoutSet = {
+      id: '3',
+      weight: 80,
+      reps: 5,
+      rpe: 9,
+    };
+
+    const editedWorkout = editSet(workouts[2], '3', setData);
+
+    expect(editedWorkout.exercises[0].sets[0]).toBe(setData);
+  });
+
+  it('После изменения подхода остальные подходы не изменяются', () => {
+    const exerciseSets = workouts[2].exercises[0].sets;
+
+    const setData: WorkoutSet = {
+      id: '3',
+      weight: 80,
+      reps: 5,
+      rpe: 9,
+    };
+
+    const editedWorkout = editSet(workouts[2], '3', setData);
+
+    expect(editedWorkout.exercises[0].sets).toEqual([setData, exerciseSets[1], exerciseSets[2]]);
+    expect(workouts[2].exercises[0].sets[0]).not.toBe(setData);
+  });
+  
+  it('После изменения несуществующего подхода  список подходов остается неизменным', () => {
+    const exerciseSets = workouts[2].exercises[0].sets;
+
+    const setData: WorkoutSet = {
+      id: '12',
+      weight: 80,
+      reps: 5,
+      rpe: 9,
+    };
+
+    const editedWorkout = editSet(workouts[2], '3', setData);
+
+    expect(editedWorkout.exercises[0].sets).toEqual([exerciseSets[0], exerciseSets[1], exerciseSets[2]]);
+  })
+});
+
+describe('addExercise', () => {
+  it('После добавления упражнение добавляется в конец', () => {
+    const exerciseData: WorkoutExercise = {
+      id: '12',
+      exerciseId: '1',
+      sets: [],
+    };
+
+    const editedWorkout = addExercise(workouts[2], exerciseData);
+
+    expect(editedWorkout.exercises.at(-1)).toBe(exerciseData);
+  });
+});
+
+describe('removeExercise', () => {
+  it('После удаления упражнения исчезает из стренировки, а остальные упражнения остаются', () => {
+    const editedWorkout = removeExercise(workouts[2], '3');
+
+    expect(editedWorkout.exercises).toEqual([workouts[2].exercises[1]]);
+  });
+});
+
+describe('editExerciseNote', () => {
+  it('После добавления заметка добавляется к нужному упражнению', () => {
+    const noteData = 'Техника остается стабильной';
+
+    const editedWorkout = editExerciseNote(workouts[2], '3', noteData);
+
+    expect(editedWorkout.exercises[0].note).toBe(noteData);
+  });
+});
+
+describe('editWorkout', () => {
+  it('Редактируемые поля тренировки заменяются на новые', () => {
+    const workoutData: Partial<Omit<Workout, 'id' | 'exercises'>> = {
+      name: 'Тренировка верха',
+      note: 'Рабочие веса вернулись',
+    };
+
+    const editedWorkout = editWorkout(workouts[0], workoutData);
+
+    expect(editedWorkout.name).toBe(workoutData.name);
+    expect(editedWorkout.note).toBe(workoutData.note);
+  });
+
+  it('Остальные поля тренировки не изменяются', () => {
+    const workoutData: Partial<Omit<Workout, 'id' | 'exercises'>> = {
+      name: 'Тренировка верха',
+      note: 'Рабочие веса вернулись',
+    };
+
+    const editedWorkout = editWorkout(workouts[0], workoutData);
+
+    expect(editedWorkout.finishedAt).toBe(workouts[0].finishedAt);
+  });
+});
+
+describe('finishWorkout', () => {
+  it('Уже завершенная тренировка не изменяется', () => {
+    const dateData = '2026-10-17T12:00:00Z';
+    const editedWorkout = finishWorkout(workouts[0], dateData);
+
+    expect(editedWorkout).toBe(workouts[0]);
+    expect(editedWorkout.finishedAt).not.toBe(dateData);
+  });
+
+  it('После завершения тренировки добавляется время завершения', () => {
+    const dateData = '2026-10-20T12:00:00Z';
+    const editedWorkout = finishWorkout(workouts[1], dateData);
+
+    expect(editedWorkout.finishedAt).toBe(dateData);
+  });
+});
