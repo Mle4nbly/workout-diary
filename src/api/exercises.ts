@@ -7,8 +7,8 @@ export const getExercises = (signal?: AbortSignal) =>
 export const createExercise = (data: Omit<Exercise, 'id'>) => 
   request<Exercise>('exercises', { method: "POST", body: data })
 
-export const updateExercise = (id: string, data: Partial<Omit<Exercise, 'id'>>) => 
+export const updateExercise = (id: Exercise['id'], data: Partial<Omit<Exercise, 'id'>>) => 
   request<Exercise>(`exercises/${id}`, { method: "PATCH", body: data })
 
-export const deleteExercise = (id: string) => 
+export const deleteExercise = (id: Exercise['id']) => 
   request<void>(`exercises/${id}`, { method: "DELETE" })

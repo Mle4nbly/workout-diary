@@ -21,6 +21,34 @@
       "id": "Pg4clDg_gsY"
     }
   ],
-  "workouts": [],
+  "workouts": [
+    {
+      "id": "1",
+      "name": "Upper A",
+      "exercises": [],
+      "startedAt": "2026-10-15T10:00:00Z",
+      "finishedAt": "2026-10-15T12:00:00Z"
+    },
+    {
+      "id": "2",
+      "name": "Lower A",
+      "exercises": [],
+      "startedAt": "2026-10-17T10:00:00Z",
+      "finishedAt": "2026-10-17T12:00:00Z"
+    },
+    {
+      "id": "3",
+      "name": "Upper B",
+      "exercises": [],
+      "startedAt": "2026-10-19T10:00:00Z",
+      "finishedAt": "2026-10-19T12:00:00Z"
+    },
+    {
+      "id": "4",
+      "name": "Lower B",
+      "exercises": [],
+      "startedAt": "2026-10-21T10:00:00Z"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

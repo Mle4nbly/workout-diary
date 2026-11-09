@@ -19,12 +19,11 @@ export const useExercises = () => {
       .catch((error) => {
 
         if (!(error instanceof Error)) {
+          setError('Неизвестная ошибка');
           return;
-        }
+        };
 
-        if (error.name === 'AbortError') {
-          return;
-        }
+        if (error.name === 'AbortError') return;
 
         setError(error.message);
       })
