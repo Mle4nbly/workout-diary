@@ -13,7 +13,7 @@ const validate = (name: string, muscleGroup: MuscleGroup['id'] | '') => {
   if (!muscleGroup) fieldErrors.muscleGroup = 'Выберите группу мышц';
 
   return fieldErrors;
-}
+};
 
 export const ExerciseForm = ({ onSubmit, onClose, initValues, submitLabel }: {
   onSubmit: (data: Omit<Exercise, 'id'>) => Promise<unknown>;
@@ -74,6 +74,7 @@ export const ExerciseForm = ({ onSubmit, onClose, initValues, submitLabel }: {
             name={`${id}-exercise-name`}
             type="text" 
             value={nameValue} 
+            placeholder="Название упражнения"
             onChange={(e) => setNameValue(e.target.value)}
             aria-invalid={Boolean(fieldErrors?.name)}
             aria-describedby={fieldErrors?.name ? `${id}-exercise-name-error` : undefined}

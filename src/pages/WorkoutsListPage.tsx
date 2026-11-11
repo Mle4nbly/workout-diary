@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { WorkoutsList } from "../components/workouts/WorkoutsList";
 import { useWorkouts } from "../hooks/useWorkouts"
 
@@ -20,6 +21,9 @@ export const WorkoutsListPage = () => {
 
   return (
     <section className="workouts-section">
+      <div className="workouts-actions">
+        <Link to="/workouts/new">Создать тренировку</Link>
+      </div>
       <h1>Список тренировок</h1>
       {content}
     </section>

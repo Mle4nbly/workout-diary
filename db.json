@@ -1,16 +1,6 @@
 {
   "exercises": [
     {
-      "name": "Жим лежа",
-      "muscleGroupId": "chest",
-      "id": "02tU1jVOOpA"
-    },
-    {
-      "name": "Присед в Гакке",
-      "muscleGroupId": "legs",
-      "id": "qd4TdzQEy1Q"
-    },
-    {
       "name": "Выпады",
       "muscleGroupId": "legs",
       "id": "hgUCbGWBRzQ"
