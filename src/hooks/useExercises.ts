@@ -13,8 +13,8 @@ export const useExercises = () => {
 
   const loadExercises = useCallback((signal?: AbortSignal) => {
     getExercises(signal)
-      .then((exercises) => {
-        if (!signal?.aborted) setExercises(exercises);
+      .then((data) => {
+        if (!signal?.aborted) setExercises(data);
       })
       .catch((error) => {
 

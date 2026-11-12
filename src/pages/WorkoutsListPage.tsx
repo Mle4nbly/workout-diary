@@ -9,11 +9,7 @@ export const WorkoutsListPage = () => {
   
   if (loading) content = <p>Загрузка...</p>;
   
-  else if (error) content = <>
-    <div className="error-container">
-      <p role="alert">Ошибка: {error}</p>
-    </div>
-  </>
+  else if (error) content = <div className="error-container" role="alert">Ошибка: {error}</div>;
   
   else if (!workouts.length) content = <p>Тренировок не найдено</p>;
   

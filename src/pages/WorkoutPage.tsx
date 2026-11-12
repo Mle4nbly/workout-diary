@@ -1,11 +1,14 @@
 import { useParams } from "react-router"
+import { WorkoutView } from "../components/workout-details/WorkoutView";
 
 export const WorkoutPage = () => {
   const { id } = useParams();
 
+  if (!id) return <p>Не найдено</p>;
+
   return (
-    <h1>
-      Тренировка - {id}
-    </h1>
+    <section className="workout-section">
+      <WorkoutView key={id} id={id}/>
+    </section>
   )
 }

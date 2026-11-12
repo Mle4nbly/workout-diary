@@ -3,19 +3,35 @@
     {
       "name": "Выпады",
       "muscleGroupId": "legs",
-      "id": "hgUCbGWBRzQ"
+      "id": "1"
     },
     {
       "name": "Болгарские выпады",
       "muscleGroupId": "legs",
-      "id": "Pg4clDg_gsY"
+      "id": "2"
     }
   ],
   "workouts": [
     {
       "id": "1",
       "name": "Upper A",
-      "exercises": [],
+      "exercises": [
+        {
+          "id": "1",
+          "exerciseId": "1",
+          "sets": []
+        },
+        {
+          "id": "2",
+          "exerciseId": "2",
+          "sets": []
+        },
+        {
+          "id": "3",
+          "exerciseId": "3",
+          "sets": []
+        }
+      ],
       "startedAt": "2026-10-15T10:00:00Z",
       "finishedAt": "2026-10-15T12:00:00Z"
     },
