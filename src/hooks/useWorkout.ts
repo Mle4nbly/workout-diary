@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Workout } from "../domain/types";
-import { getWorkout } from "../api/workouts";
+import { getWorkout, updateWorkout } from "../api/workouts";
 import { HttpError } from "../api/http";
 
 export const useWorkout = (id: string) => {
@@ -35,7 +35,13 @@ export const useWorkout = (id: string) => {
     return () => controller.abort();
   }, [id])
 
+  const saveWorkout = (workoutData: Workout) => {
+    return updateWorkout(workoutData.id, workoutData).then((workout) => {
+      setWorkout(workout);
+    })
+  }
+
   const notFound = !workout && !loading && !error;
 
-  return { workout, loading, error, notFound };
+  return { workout, loading, error, notFound, saveWorkout };
 }

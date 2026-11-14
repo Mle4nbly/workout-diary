@@ -1,4 +1,8 @@
 ul {
+  margin: 0;
+  padding-left: 1rem;
+
+  list-style: decimal;
   margin-top: .5rem;
 }
 
@@ -95,6 +99,18 @@ ul {
 
 .not-found__container {
   display: flex;
+  flex-direction: column; 
+}
+
+.workout-exercise-form {
+  display: flex;
+  gap: .5rem;
+}
+
+.workout-exercises {
+  display: flex;
   flex-direction: column;
-  
+  width: fit-content;
+
+  gap: .5rem;
 }

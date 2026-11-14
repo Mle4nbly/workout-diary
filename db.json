@@ -30,6 +30,21 @@
           "id": "3",
           "exerciseId": "3",
           "sets": []
+        },
+        {
+          "id": "4902d746-c9fe-41c1-842a-b1d41a6a083b",
+          "exerciseId": "1",
+          "sets": []
+        },
+        {
+          "id": "68cf4f35-3af8-4021-9a58-1e140b11d3a6",
+          "exerciseId": "2",
+          "sets": []
+        },
+        {
+          "id": "372b1290-ac5a-4070-936d-972748763f32",
+          "exerciseId": "2",
+          "sets": []
         }
       ],
       "startedAt": "2026-10-15T10:00:00Z",
@@ -54,6 +69,23 @@
       "name": "Lower B",
       "exercises": [],
       "startedAt": "2026-10-21T10:00:00Z"
+    },
+    {
+      "name": "Тренировка 14 ноября",
+      "exercises": [
+        {
+          "id": "363ef42a-890f-4576-8b17-00facb63469b",
+          "exerciseId": "1",
+          "sets": []
+        },
+        {
+          "id": "2753c669-41f3-4b30-bb7b-75fba34d5e4d",
+          "exerciseId": "2",
+          "sets": []
+        }
+      ],
+      "startedAt": "2026-11-14T10:38:00.362Z",
+      "id": "XVMAlhWF38Q"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

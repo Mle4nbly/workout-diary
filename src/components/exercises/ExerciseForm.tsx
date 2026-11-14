@@ -65,7 +65,9 @@ export const ExerciseForm = ({ onSubmit, onClose, initValues, submitLabel }: {
 
   return (
     <form noValidate className="exercise-form" onSubmit={(e) => handleSubmit(e)}>
+
       {error && <div role="alert" className="error-container">{error}</div>}
+
       <div className="form-group">
         <label htmlFor={`${id}-exercise-name`}>Название</label>
         <div className="input-field">
@@ -82,6 +84,7 @@ export const ExerciseForm = ({ onSubmit, onClose, initValues, submitLabel }: {
         </div>
         {fieldErrors?.name && <div role="alert" id={`${id}-exercise-name-error`} className="error-container">{fieldErrors.name}</div>}
       </div>
+
       <div className="form-group">
         <label htmlFor={`${id}-muscle-group`}>Группа мышц</label>
         <div className="select-field">
@@ -99,10 +102,12 @@ export const ExerciseForm = ({ onSubmit, onClose, initValues, submitLabel }: {
         </div>
         {fieldErrors?.muscleGroup && <div role="alert" id={`${id}-muscle-group-error`} className="error-container">{fieldErrors.muscleGroup}</div>}
       </div>
+
       <div className="form-actions">
         <button disabled={loading} className="btn btn-submit">{loading ? 'Сохранение...' : submitLabel}</button>
         {onClose && <button disabled={loading} onClick={onClose} type="button" className="btn btn-cancel">Отменить</button>}
       </div>
+      
     </form>
   )
 }

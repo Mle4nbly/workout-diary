@@ -1,0 +1,49 @@
+import { useState } from "react";
+import type { Exercise, Workout, WorkoutExercise } from "../../domain/types";
+import { useExercises } from "../../hooks/useExercises"
+import { WorkoutExercisesList } from "./WorkoutExercisesList"
+import { WorkoutExerciseForm } from "./WorkoutExerciseForm";
+import { addExercise, removeExercise } from "../../domain/workout";
+
+export const WorkoutExercisesSection = ({ workout, onChange }: { 
+  workout: Workout,
+  onChange: (workoutData: Workout) => Promise<unknown>
+}) => {
+  const { exercises, loading, error } = useExercises();
+  
+  const [isEditing, setIsEditing] = useState(false);
+
+  const handleAdd = (exerciseId: Exercise['id']) => {
+    const workoutExercise: WorkoutExercise = {
+      id: crypto.randomUUID(),
+      exerciseId,
+      sets: []
+    };
+
+    return onChange(addExercise(workout, workoutExercise));
+  }
+
+  const handleDelete = (exerciseId: WorkoutExercise['id']) => {
+    return onChange(removeExercise(workout, exerciseId));
+  };
+
+
+  let content;
+
+  if (loading) content = <p>Загрузка...</p>
+
+  else if (error) content = <div className="error-container" role="alert">Ошибка: {error}</div>
+
+  else content = <div className="workout-exercises">
+    <WorkoutExercisesList workoutExercises={workout.exercises} exercises={exercises}/>
+    {!isEditing && <button className="btn workout-exercises__add-btn" onClick={() => setIsEditing(true)}>Добавить упражнение</button>}
+    {isEditing && <WorkoutExerciseForm exercises={exercises} onAdd={handleAdd} onClose={() => setIsEditing(false)}/>}
+  </div>
+
+  return (
+    <div className="workout-card__exercises">
+      <span>Список упражнений:</span>
+      {content}
+    </div>
+  )
+}
