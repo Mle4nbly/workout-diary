@@ -29,17 +29,19 @@ ul {
   display: flex;
   flex-direction: column;
 
-  padding: 0 1rem;
+  padding: 0;
   gap: .25rem;
+
+  list-style: none;
 
   a {
     color: inherit;
     text-decoration: none;
   }
 
-  li {
+  .exercise-item {
     display: flex;
-    gap: 1rem;
+    gap: .5rem;
   }
 }
 
@@ -111,6 +113,17 @@ ul {
   display: flex;
   flex-direction: column;
   width: fit-content;
+  align-items: flex-start;
 
   gap: .5rem;
+}
+
+.workout-exercises-list {
+  display: flex;
+  flex-direction: column;
+
+  .workout-exercise-item {
+    display: flex;
+    gap: .5rem;
+  }
 }

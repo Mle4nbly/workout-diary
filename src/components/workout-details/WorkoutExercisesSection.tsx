@@ -23,10 +23,9 @@ export const WorkoutExercisesSection = ({ workout, onChange }: {
     return onChange(addExercise(workout, workoutExercise));
   }
 
-  const handleDelete = (exerciseId: WorkoutExercise['id']) => {
-    return onChange(removeExercise(workout, exerciseId));
+  const handleDelete = (workoutExerciseId: WorkoutExercise['id']) => {
+    return onChange(removeExercise(workout, workoutExerciseId));
   };
-
 
   let content;
 
@@ -35,7 +34,7 @@ export const WorkoutExercisesSection = ({ workout, onChange }: {
   else if (error) content = <div className="error-container" role="alert">Ошибка: {error}</div>
 
   else content = <div className="workout-exercises">
-    <WorkoutExercisesList workoutExercises={workout.exercises} exercises={exercises}/>
+    <WorkoutExercisesList workoutExercises={workout.exercises} exercises={exercises} onDelete={handleDelete}/>
     {!isEditing && <button className="btn workout-exercises__add-btn" onClick={() => setIsEditing(true)}>Добавить упражнение</button>}
     {isEditing && <WorkoutExerciseForm exercises={exercises} onAdd={handleAdd} onClose={() => setIsEditing(false)}/>}
   </div>

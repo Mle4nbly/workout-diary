@@ -41,9 +41,9 @@ export const addExercise = (workout: Workout, workoutExercise: WorkoutExercise):
   exercises: [...workout.exercises, workoutExercise],
 });
 
-export const removeExercise = (workout: Workout, exerciseId: WorkoutExercise['id']): Workout => ({
+export const removeExercise = (workout: Workout, workoutExerciseId: WorkoutExercise['id']): Workout => ({
   ...workout,
-  exercises: workout.exercises.filter((exercise) => exercise.id !== exerciseId),
+  exercises: workout.exercises.filter((exercise) => exercise.id !== workoutExerciseId),
 });
 
 export const editExerciseNote = (workout: Workout, workoutExerciseId: WorkoutExercise['id'], note: WorkoutExercise['note']): Workout => ({
