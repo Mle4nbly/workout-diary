@@ -1,14 +1,29 @@
 {
   "exercises": [
     {
-      "name": "Выпады",
-      "muscleGroupId": "legs",
-      "id": "1"
+      "name": "Жим лежа",
+      "muscleGroupId": "chest",
+      "id": "Blj3Vv6V3dU"
     },
     {
-      "name": "Болгарские выпады",
+      "name": "Присед",
       "muscleGroupId": "legs",
-      "id": "2"
+      "id": "6ECMd-5fWSU"
+    },
+    {
+      "name": "Тяга в наклоне",
+      "muscleGroupId": "back",
+      "id": "kxAjV5DkEPI"
+    },
+    {
+      "name": "Скручивания",
+      "muscleGroupId": "core",
+      "id": "KngZFg8N-8w"
+    },
+    {
+      "name": "Подъем штанги на бицепс",
+      "muscleGroupId": "arms",
+      "id": "zaRDrb_mZ7g"
     }
   ],
   "workouts": [
@@ -17,13 +32,32 @@
       "name": "Upper A",
       "exercises": [
         {
-          "id": "4902d746-c9fe-41c1-842a-b1d41a6a083b",
-          "exerciseId": "1",
-          "sets": []
+          "id": "5bfc9976-7ed6-4095-a607-5b6071dd3b44",
+          "exerciseId": "Blj3Vv6V3dU",
+          "sets": [
+            {
+              "id": "1",
+              "weight": "80",
+              "reps": "5",
+              "rpe": "6"
+            },
+            {
+              "id": "2",
+              "weight": "80",
+              "reps": "5",
+              "rpe": "7"
+            },
+            {
+              "id": "2",
+              "weight": "80",
+              "reps": "5",
+              "rpe": "8"
+            }
+          ]
         },
         {
-          "id": "372b1290-ac5a-4070-936d-972748763f32",
-          "exerciseId": "2",
+          "id": "3c9ce4c2-7ff8-44d1-8b29-06dbe0e5157e",
+          "exerciseId": "6ECMd-5fWSU",
           "sets": []
         }
       ],
@@ -52,18 +86,7 @@
     },
     {
       "name": "Тренировка 14 ноября",
-      "exercises": [
-        {
-          "id": "363ef42a-890f-4576-8b17-00facb63469b",
-          "exerciseId": "1",
-          "sets": []
-        },
-        {
-          "id": "2753c669-41f3-4b30-bb7b-75fba34d5e4d",
-          "exerciseId": "2",
-          "sets": []
-        }
-      ],
+      "exercises": [],
       "startedAt": "2026-11-14T10:38:00.362Z",
       "id": "XVMAlhWF38Q"
     }

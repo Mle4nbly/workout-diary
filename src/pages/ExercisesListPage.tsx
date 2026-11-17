@@ -19,7 +19,7 @@ export const ExercisesListPage = () => {
   else content = <ExercisesList exercises={exercises} onDelete={removeExercise} onEdit={editExercise}/>;
 
   return (
-    <section className="exercises-section">
+    <section className="exercises-list-page">
       <h1>Список упражнений</h1>
       <ExerciseForm submitLabel="Создать" onSubmit={addExercise}/>
       {content}

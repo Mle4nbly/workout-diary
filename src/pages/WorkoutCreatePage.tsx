@@ -20,7 +20,7 @@ export const WorkoutCreatePage = () => {
   };
 
   return (
-    <section className="workout-section">
+    <section className="workout-create-page">
       <WorkoutForm 
         onSubmit={handleCreate} 
         submitLabel="Начать"

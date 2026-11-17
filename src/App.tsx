@@ -7,6 +7,7 @@ import { ExercisesListPage } from './pages/ExercisesListPage'
 import { ExercisePage } from './pages/ExercisePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { Layout } from './components/Layout'
+import { WorkoutExercisePage } from './pages/WorkoutExercisePage'
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
 
         <Route path='/workouts' element={<WorkoutsListPage />}/>
         <Route path='/workouts/:id' element={<WorkoutPage />}/>
+        <Route path='/workouts/:id/exercises/:workoutExerciseId' element={<WorkoutExercisePage />}/>
         <Route path='/workouts/new' element={<WorkoutCreatePage />}/>
 
         <Route path='/exercises' element={<ExercisesListPage />}/>

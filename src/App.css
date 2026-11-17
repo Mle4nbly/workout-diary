@@ -6,6 +6,13 @@ ul {
   margin-top: .5rem;
 }
 
+ol {
+  margin: 0;
+  padding-left: 1rem;
+
+  margin-top: .5rem;
+}
+
 .nav-list {
   display: flex;
   list-style: none;
@@ -80,26 +87,33 @@ ul {
   color: rgb(255, 40, 40);
 }
 
-.workout-card {
+.workout-view {
   display: flex;
   flex-direction: column;
 }
 
-.workout-card__content {
+.workout-view__content {
   display: flex;
   flex-direction: column;
 
   gap: .75rem;
 }
 
-.workout-card__date {
+.workout-header {
   display: flex;
   flex-direction: column;
 
   gap: .25rem;
 }
 
-.not-found__container {
+.workout-header__date {
+  display: flex;
+  flex-direction: column;
+
+  gap: .25rem;
+}
+
+.not-found {
   display: flex;
   flex-direction: column; 
 }
@@ -109,7 +123,7 @@ ul {
   gap: .5rem;
 }
 
-.workout-exercises {
+.workout-exercises-section {
   display: flex;
   flex-direction: column;
   width: fit-content;

@@ -33,16 +33,16 @@ export const WorkoutExercisesSection = ({ workout, onChange }: {
 
   else if (error) content = <div className="error-container" role="alert">Ошибка: {error}</div>
 
-  else content = <div className="workout-exercises">
+  else content = <>
     <WorkoutExercisesList workoutExercises={workout.exercises} exercises={exercises} onDelete={handleDelete}/>
-    {!isEditing && <button className="btn workout-exercises__add-btn" onClick={() => setIsEditing(true)}>Добавить упражнение</button>}
+    {!isEditing && <button className="btn workout-exercises-section__add-btn" onClick={() => setIsEditing(true)}>Добавить упражнение</button>}
     {isEditing && <WorkoutExerciseForm exercises={exercises} onAdd={handleAdd} onClose={() => setIsEditing(false)}/>}
-  </div>
+  </>
 
   return (
-    <div className="workout-card__exercises">
-      <span>Список упражнений:</span>
+    <section className="workout-exercises-section">
+      <h2>Список упражнений</h2>
       {content}
-    </div>
+    </section>
   )
 }

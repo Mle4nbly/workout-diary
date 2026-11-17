@@ -16,8 +16,8 @@ export const WorkoutsListPage = () => {
   else content = <WorkoutsList workouts={workouts}/>;
 
   return (
-    <section className="workouts-section">
-      <div className="workouts-actions">
+    <section className="workouts-list-page">
+      <div className="workouts-list-page__actions">
         <Link to="/workouts/new">Создать тренировку</Link>
       </div>
       <h1>Список тренировок</h1>

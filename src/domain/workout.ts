@@ -63,3 +63,9 @@ export const editWorkout = (workout: Workout, workoutData: Partial<Omit<Workout,
 export const finishWorkout = (workout: Workout, finishedAt: string): Workout => (
   !workout.finishedAt ? {...workout, finishedAt} : workout
 );
+
+export const findNextWorkoutExerciseId = (workout: Workout, currentWorkoutExerciseId: WorkoutExercise['id']): WorkoutExercise['id'] | undefined => {
+  const nextExerciseIndex = workout.exercises.findIndex((workoutExercise) => workoutExercise.id === currentWorkoutExerciseId) + 1;
+
+  return workout.exercises[nextExerciseIndex] ? workout.exercises[nextExerciseIndex].id : undefined;
+}
