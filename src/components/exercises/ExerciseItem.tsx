@@ -56,8 +56,8 @@ export const ExerciseItem = ({ exercise, onDelete, onEdit }: {
         />
         : <div className="exercise-item">
           <Link to={`/exercises/${id}`}>{name} ({getMuscleGroupName(muscleGroupId)})</Link>
-          <button aria-label={`Редактировать ${name}`} onClick={() => setIsEditing(true)} className="btn btn-edit">Редактировать</button>
-          <button aria-label={`Удалить ${name}`} disabled={loading} onClick={handleDelete} className="btn btn-delete">{loading ? 'Удаление...' : 'Удалить'}</button>
+          <button aria-label={`Редактировать ${name}`} onClick={() => setIsEditing(true)} className="btn btn--secondary">Редактировать</button>
+          <button aria-label={`Удалить ${name}`} disabled={loading} onClick={handleDelete} className="btn btn--danger">{loading ? 'Удаление...' : 'Удалить'}</button>
           {error && <div className="error-container" role="alert" >{error}</div>}
         </div>
       }

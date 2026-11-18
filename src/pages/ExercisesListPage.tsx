@@ -11,7 +11,7 @@ export const ExercisesListPage = () => {
   
   else if (error) content = <div className="error-container">
     <p role="alert">Ошибка: {error}</p>
-    <button className="btn btn-error" onClick={reload}>Повторить</button>
+    <button className="btn btn--primary" onClick={reload}>Повторить</button>
   </div>;
   
   else if (!exercises.length) content = <p>Справочник пуст</p>;

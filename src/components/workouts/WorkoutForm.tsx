@@ -70,7 +70,7 @@ export const WorkoutForm = ({ onSubmit, initValues, submitLabel }: {
         {fieldErrors?.name && <div role="alert" id="workout-name-error" className="error-container">{fieldErrors.name}</div>}
       </div>
       <div className="form-actions">
-        <button disabled={loading} className="btn btn-submit">{loading ? 'Сохранение...' : submitLabel}</button>
+        <button disabled={loading} className="btn btn--primary">{loading ? 'Сохранение...' : submitLabel}</button>
       </div>
     </form>
   );

@@ -35,7 +35,7 @@ export const WorkoutExercisesSection = ({ workout, onChange }: {
 
   else content = <>
     <WorkoutExercisesList workoutExercises={workout.exercises} exercises={exercises} onDelete={handleDelete}/>
-    {!isEditing && <button className="btn workout-exercises-section__add-btn" onClick={() => setIsEditing(true)}>Добавить упражнение</button>}
+    {!isEditing && <button className="btn btn--primary" onClick={() => setIsEditing(true)}>Добавить упражнение</button>}
     {isEditing && <WorkoutExerciseForm exercises={exercises} onAdd={handleAdd} onClose={() => setIsEditing(false)}/>}
   </>
 

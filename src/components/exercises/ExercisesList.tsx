@@ -7,8 +7,10 @@ export const ExercisesList = ({ exercises, onDelete, onEdit }: {
   onEdit: (exerciseId: Exercise['id'], data: Omit<Exercise, 'id'>) => Promise<unknown>
 }) => {
   return (
-    <ul className="exercises-list">
-      {exercises.map((exercise) => <ExerciseItem key={exercise.id} exercise={exercise} onDelete={onDelete} onEdit={onEdit}/>)}
-    </ul>
+    <div className="exercises-list">
+      <ul>
+        {exercises.map((exercise) => <ExerciseItem key={exercise.id} exercise={exercise} onDelete={onDelete} onEdit={onEdit}/>)}
+      </ul>
+    </div>
   )
 }

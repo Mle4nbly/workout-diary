@@ -18,7 +18,7 @@ export const WorkoutsListPage = () => {
   return (
     <section className="workouts-list-page">
       <div className="workouts-list-page__actions">
-        <Link to="/workouts/new">Создать тренировку</Link>
+        <Link className="btn btn--primary" to="/workouts/new">Создать тренировку</Link>
       </div>
       <h1>Список тренировок</h1>
       {content}

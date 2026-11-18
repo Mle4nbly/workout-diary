@@ -49,8 +49,8 @@ export const WorkoutExerciseForm = ({ exercises, onAdd, onClose }: {
           {exercises.map((exercise) => <option key={exercise.id} value={exercise.id}>{exercise.name}</option>)}
         </select>
       </div>
-      <button disabled={loading || !exerciseValue} className="btn btn-submit">Добавить</button>
-      <button type="button" disabled={loading} className="btn btn-cancel" onClick={onClose}>Отменить</button>
+      <button disabled={loading || !exerciseValue} className="btn btn--primary">Добавить</button>
+      <button type="button" disabled={loading} className="btn btn--secondary" onClick={onClose}>Отменить</button>
       {error && <div role="alert" className="error-container">{error}</div>}
     </form>
   )

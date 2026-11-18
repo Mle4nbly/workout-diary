@@ -30,37 +30,7 @@
     {
       "id": "1",
       "name": "Upper A",
-      "exercises": [
-        {
-          "id": "5bfc9976-7ed6-4095-a607-5b6071dd3b44",
-          "exerciseId": "Blj3Vv6V3dU",
-          "sets": [
-            {
-              "id": "1",
-              "weight": "80",
-              "reps": "5",
-              "rpe": "6"
-            },
-            {
-              "id": "2",
-              "weight": "80",
-              "reps": "5",
-              "rpe": "7"
-            },
-            {
-              "id": "2",
-              "weight": "80",
-              "reps": "5",
-              "rpe": "8"
-            }
-          ]
-        },
-        {
-          "id": "3c9ce4c2-7ff8-44d1-8b29-06dbe0e5157e",
-          "exerciseId": "6ECMd-5fWSU",
-          "sets": []
-        }
-      ],
+      "exercises": [],
       "startedAt": "2026-10-15T10:00:00Z",
       "finishedAt": "2026-10-15T12:00:00Z"
     },

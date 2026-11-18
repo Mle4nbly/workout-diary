@@ -11,16 +11,18 @@ export const WorkoutExercisesList = ({ workoutExercises, exercises, onDelete }: 
   if (!workoutExercises.length) return <p>Упражнений нет</p>;
 
   return (
-    <ul className="workout-exercises-list">
-      {workoutExercises.map(workoutExercise => 
-        <WorkoutExerciseItem 
-          key={workoutExercise.id}
+    <div className="workout-exercises-list">
+      <ol>
+        {workoutExercises.map(workoutExercise => 
+          <WorkoutExerciseItem 
+            key={workoutExercise.id}
 
-          workoutExercise={workoutExercise} 
-          exerciseName={getExerciseName(exercises, workoutExercise.exerciseId)} 
-          onDelete={onDelete}
-        />
-      )}
-    </ul>
+            workoutExercise={workoutExercise} 
+            exerciseName={getExerciseName(exercises, workoutExercise.exerciseId)} 
+            onDelete={onDelete}
+          />
+        )}
+      </ol>
+    </div>
   )
 }

@@ -40,7 +40,7 @@ export const WorkoutExerciseItem = ({ workoutExercise, exerciseName, onDelete }:
         <Link to={`/workouts/${id}/exercises/${workoutExercise.id}`}>{exerciseName}</Link>
         <button 
           aria-label={`Удалить ${exerciseName}`}
-          className="btn btn-delete"
+          className="btn btn--danger"
           disabled={loading}  
           onClick={handleDelete}
         >

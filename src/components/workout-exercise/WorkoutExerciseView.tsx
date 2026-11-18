@@ -30,7 +30,7 @@ export const WorkoutExerciseView = ({id, workoutExerciseId}: {
     content = <>
       <header className="workout-exercise-view__header">
         <h1>{workoutExerciseName}</h1>
-        <Link to={`/workouts/${id}`}>К тренировке</Link>
+        <Link className="btn btn--secondary" to={`/workouts/${id}`}>Вернуться</Link>
       </header>
       <WorkoutSetsList sets={workoutExercise.sets}/>
       <div className="workout-exercise-view__actions">
@@ -39,7 +39,7 @@ export const WorkoutExerciseView = ({id, workoutExerciseId}: {
             ? `/workouts/${id}/exercises/${nextWorkoutExerciseId}`
             : `/workouts/${id}`
           } 
-          className="btn workout-exercise-view__next"
+          className="btn btn--primary"
         >
           {nextWorkoutExerciseId 
             ? 'Далее'

@@ -104,8 +104,8 @@ export const ExerciseForm = ({ onSubmit, onClose, initValues, submitLabel }: {
       </div>
 
       <div className="form-actions">
-        <button disabled={loading} className="btn btn-submit">{loading ? 'Сохранение...' : submitLabel}</button>
-        {onClose && <button disabled={loading} onClick={onClose} type="button" className="btn btn-cancel">Отменить</button>}
+        <button disabled={loading} className="btn btn--primary">{loading ? 'Сохранение...' : submitLabel}</button>
+        {onClose && <button disabled={loading} onClick={onClose} type="button" className="btn btn--secondary">Отменить</button>}
       </div>
       
     </form>
