@@ -65,7 +65,9 @@ export const finishWorkout = (workout: Workout, finishedAt: string): Workout => 
 );
 
 export const findNextWorkoutExerciseId = (workout: Workout, currentWorkoutExerciseId: WorkoutExercise['id']): WorkoutExercise['id'] | undefined => {
-  const nextExerciseIndex = workout.exercises.findIndex((workoutExercise) => workoutExercise.id === currentWorkoutExerciseId) + 1;
+  const currentExerciseIndex = workout.exercises.findIndex((workoutExercise) => workoutExercise.id === currentWorkoutExerciseId)
 
-  return workout.exercises[nextExerciseIndex] ? workout.exercises[nextExerciseIndex].id : undefined;
+  if (currentExerciseIndex === -1) return undefined;
+
+  return workout.exercises[currentExerciseIndex + 1]?.id;
 }

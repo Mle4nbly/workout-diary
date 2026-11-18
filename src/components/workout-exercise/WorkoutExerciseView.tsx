@@ -1,6 +1,6 @@
 import type { Workout, WorkoutExercise } from "../../domain/types"
 import { WorkoutNotFound } from "../workout-details/WorkoutNotFound"
-import { Link, useNavigate } from "react-router"
+import { Link } from "react-router"
 import { useWorkoutExercise } from "../../hooks/useWorkoutExercise"
 import { WorkoutSetsList } from "./WorkoutSetsList"
 import { findNextWorkoutExerciseId } from "../../domain/workout"
@@ -9,7 +9,6 @@ export const WorkoutExerciseView = ({id, workoutExerciseId}: {
   id: Workout['id'],
   workoutExerciseId: WorkoutExercise['id'],
 }) => {
-  const navigate = useNavigate();
   const { workout, workoutExercise, workoutExerciseName, loading, error, workoutNotFound, exerciseNotFound } = useWorkoutExercise(id, workoutExerciseId)
 
   let content;
@@ -34,12 +33,19 @@ export const WorkoutExerciseView = ({id, workoutExerciseId}: {
         <Link to={`/workouts/${id}`}>К тренировке</Link>
       </header>
       <WorkoutSetsList sets={workoutExercise.sets}/>
-      <div className="workouts-exercise-view__actions">
-        <button className="btn btn-next" onClick={() => navigate(
-          nextWorkoutExerciseId 
-          ? `/workouts/${id}/exercises/${nextWorkoutExerciseId}`
-          : `/workouts/${id}`
-        )}>Далее</button>
+      <div className="workout-exercise-view__actions">
+        <Link 
+          to={nextWorkoutExerciseId 
+            ? `/workouts/${id}/exercises/${nextWorkoutExerciseId}`
+            : `/workouts/${id}`
+          } 
+          className="btn workout-exercise-view__next"
+        >
+          {nextWorkoutExerciseId 
+            ? 'Далее'
+            : 'К тренировке'
+          }
+        </Link>
       </div>
     </>;
   }

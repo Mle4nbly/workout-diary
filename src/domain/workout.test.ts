@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { addExercise, addSet, editExerciseNote, editSet, editWorkout, finishWorkout, removeExercise, removeSet } from './workout';
+import { addExercise, addSet, editExerciseNote, editSet, editWorkout, findNextWorkoutExerciseId, finishWorkout, removeExercise, removeSet } from './workout';
 import { workouts } from './fixtures';
 import type { Workout, WorkoutExercise, WorkoutSet } from './types';
 
@@ -169,5 +169,19 @@ describe('finishWorkout', () => {
     const editedWorkout = finishWorkout(workouts[1], dateData);
 
     expect(editedWorkout.finishedAt).toBe(dateData);
+  });
+});
+
+describe('findNextWorkoutExerciseId', () => {
+  it('Возвращает id следующего упражнения в списке, если оно есть', () => {
+    expect(findNextWorkoutExerciseId(workouts[2], '3')).toBe(workouts[2].exercises[1].id);
+  });
+
+  it('Возвращает undefined, если текущее упражнение - последнее', () => {
+    expect(findNextWorkoutExerciseId(workouts[2], '4')).toBeUndefined();
+  });
+
+  it('Возвращает undefined, если указанное текущее упражнение не найдено', () => {
+    expect(findNextWorkoutExerciseId(workouts[2], '5')).toBeUndefined();
   });
 });

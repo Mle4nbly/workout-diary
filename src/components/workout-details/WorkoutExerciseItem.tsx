@@ -1,7 +1,6 @@
 import { useState } from "react";
 import type { Exercise, WorkoutExercise } from "../../domain/types"
-import { Link, useLocation } from "react-router";
-
+import { Link, useParams } from "react-router";
 
 export const WorkoutExerciseItem = ({ workoutExercise, exerciseName, onDelete }: {
   workoutExercise: WorkoutExercise,
@@ -10,7 +9,8 @@ export const WorkoutExerciseItem = ({ workoutExercise, exerciseName, onDelete }:
 }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const location = useLocation();
+
+  const { id } = useParams();
 
   const handleDelete = () => {
     if (!window.confirm(`Хотите удалить упражнение "${exerciseName}" из тренировки?`)) {
@@ -37,7 +37,7 @@ export const WorkoutExerciseItem = ({ workoutExercise, exerciseName, onDelete }:
   return (
     <li>
       <div className="workout-exercise-item">
-        <Link to={`${location.pathname}/exercises/${workoutExercise.id}`}>{exerciseName}</Link>
+        <Link to={`/workouts/${id}/exercises/${workoutExercise.id}`}>{exerciseName}</Link>
         <button 
           aria-label={`Удалить ${exerciseName}`}
           className="btn btn-delete"
