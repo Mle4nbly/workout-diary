@@ -1,3 +1,7 @@
+main {
+  font: 400 16px 'Arial';
+}
+
 ul {
   margin: 0;
   padding-left: 1rem;
@@ -12,6 +16,7 @@ ol {
 }
 
 .btn {
+  cursor: pointer;
   background-color: rgb(67, 67, 67);
 
   text-decoration: none;
@@ -21,6 +26,13 @@ ol {
   border-radius: 1rem;
 
   padding: .25rem .75rem;
+
+  font-size: .9rem;
+
+  &:disabled {
+    cursor: no-drop;
+    opacity: .5;
+  }
 }
 
 .nav-list {
@@ -193,4 +205,43 @@ ol {
 
     gap: .25rem;
   }
+}
+
+.workout-sets-list {
+  ol {
+    display: flex;
+    flex-direction: column;
+
+    gap: .25rem;
+  }
+}
+
+.workout-set-form {
+  display: flex;
+  gap: .5rem;
+  align-items: flex-end;
+
+  .input-field {
+    display: flex;
+    align-items: flex-end;
+    width: 100px;
+
+    input {
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0);
+      border: none;
+      padding: 0;
+      font-size: 1rem;
+      line-height: 1rem;
+
+      outline: none;
+    }
+  }
+}
+
+.workout-sets-section {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  align-items: flex-start;
 }

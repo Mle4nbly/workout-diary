@@ -1,7 +1,12 @@
 import type { WorkoutSet } from "../../domain/types";
 
-export const WorkoutSetsList = ({sets}: { sets: WorkoutSet[] }) => {
-  if (!sets.length) return <p>Подходов не добавлено</p>;
+export const WorkoutSetsList = ({sets, isEditing}: { 
+  sets: WorkoutSet[],
+  isEditing: Boolean
+}) => {
+  if (!sets.length && isEditing) return;
+
+  else if (!sets.length) return <p>Подходов не добавлено</p>;
 
   return (
     <div className="workout-sets-list">
