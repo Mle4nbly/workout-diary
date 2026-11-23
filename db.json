@@ -44,13 +44,49 @@
               "id": "7042bd26-e90f-4644-94b1-b59e0fc32552",
               "weight": 123,
               "reps": 123
+            },
+            {
+              "id": "e164c33d-4917-47e7-b2b0-1e5464c2d86a",
+              "weight": 123,
+              "reps": 123
+            },
+            {
+              "id": "a310eb0e-bdd1-40cb-8910-30c71d051fa5",
+              "weight": 12,
+              "reps": 123
+            },
+            {
+              "id": "121b4671-83ab-4c34-947a-e95cc1917e9b",
+              "weight": 12,
+              "reps": 1
+            },
+            {
+              "id": "25a31852-150f-45fb-a3f8-59be2595f6a1",
+              "weight": 12,
+              "reps": 12
+            },
+            {
+              "id": "56c712be-5dbd-422f-bef4-c146adf834a2",
+              "weight": 12,
+              "reps": 12
             }
           ]
         },
         {
           "id": "898a4009-3d24-45ed-8ff1-09a544ea1f13",
           "exerciseId": "6ECMd-5fWSU",
-          "sets": []
+          "sets": [
+            {
+              "id": "0d73bfce-7584-4c53-9055-0ba9ed8670ca",
+              "weight": 5,
+              "reps": 12
+            },
+            {
+              "id": "e8914ea7-0c90-4372-a50e-d269d9fb9aa8",
+              "weight": 5,
+              "reps": 5
+            }
+          ]
         }
       ],
       "startedAt": "2026-10-15T10:00:00Z",
@@ -59,7 +95,34 @@
     {
       "id": "2",
       "name": "Lower A",
-      "exercises": [],
+      "exercises": [
+        {
+          "id": "d7649056-c03f-4b5b-a618-ba724c00d39b",
+          "exerciseId": "Blj3Vv6V3dU",
+          "sets": [
+            {
+              "id": "b5ede2a0-91e2-4926-9daa-21f95668a720",
+              "weight": 123,
+              "reps": 123
+            },
+            {
+              "id": "5fdfba16-388b-45a6-ad2e-fa919ffbe274",
+              "weight": 0,
+              "reps": 0
+            }
+          ]
+        },
+        {
+          "id": "06576453-553a-4679-8987-a02eafd05d0d",
+          "exerciseId": "kxAjV5DkEPI",
+          "sets": []
+        },
+        {
+          "id": "a7cf072e-77a7-42f1-80a8-617e96cb6f7f",
+          "exerciseId": "zaRDrb_mZ7g",
+          "sets": []
+        }
+      ],
       "startedAt": "2026-10-17T10:00:00Z",
       "finishedAt": "2026-10-17T12:00:00Z"
     },

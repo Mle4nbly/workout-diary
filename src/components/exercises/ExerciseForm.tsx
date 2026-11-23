@@ -73,7 +73,7 @@ export const ExerciseForm = ({ onSubmit, onClose, initValues, submitLabel }: {
         <div className="input-field">
           <input 
             id={`${id}-exercise-name`}
-            name={`${id}-exercise-name`}
+            name="exercise-name"
             type="text" 
             value={nameValue} 
             placeholder="Название упражнения"
@@ -90,7 +90,7 @@ export const ExerciseForm = ({ onSubmit, onClose, initValues, submitLabel }: {
         <div className="select-field">
           <select 
             id={`${id}-muscle-group`}
-            name={`${id}-muscle-group`}
+            name="muscle-group"
             value={muscleGroupValue}
             onChange={(e) => setMuscleGroupValue(e.target.value as MuscleGroup['id'])}
             aria-invalid={Boolean(fieldErrors?.muscleGroup)}

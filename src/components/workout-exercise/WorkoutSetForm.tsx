@@ -1,13 +1,14 @@
 import { useState } from "react";
 import type { WorkoutSet } from "../../domain/types"
 
-export const WorkoutSetForm = ({onAdd, onClose, initValues}: {
-  onAdd: (workoutSet: Omit<WorkoutSet, 'id'>) => Promise<unknown>,
+export const WorkoutSetForm = ({onEdit, onClose, initValues, focusField}: {
+  onEdit: (workoutSet: Omit<WorkoutSet, 'id'>) => Promise<unknown>,
   onClose: () => void,
   initValues: {
     weight: number,
     reps: number
-  }
+  },
+  focusField: 'weight' | 'reps'
 }) => {
   const [weightValue, setWeightValue] = useState('');
   const [repsValue, setRepsValue] = useState('');
@@ -24,7 +25,7 @@ export const WorkoutSetForm = ({onAdd, onClose, initValues}: {
     setError(null);
     setLoading(true);
 
-    onAdd({ weight,reps })
+    onEdit({ weight,reps })
       .then(() => {
         onClose();
       })
@@ -63,10 +64,11 @@ export const WorkoutSetForm = ({onAdd, onClose, initValues}: {
         <input
           aria-label="Вес"
           name="weight"
-          type="text"  
+          type="text"
           inputMode="decimal"
           placeholder={`${initValues.weight}`}
           value={weightValue}
+          autoFocus={focusField === 'weight'}
           onChange={(e) => handleWeightChange(e)}
           onBlur={(e) => setWeightValue(e.target.value.replace(/[.,]$/, ''))}
         />
@@ -81,12 +83,13 @@ export const WorkoutSetForm = ({onAdd, onClose, initValues}: {
           inputMode="numeric" 
           placeholder={`${initValues.reps}`}
           value={repsValue}
+          autoFocus={focusField === 'reps'}
           onChange={(e) => handleRepsChange(e)}
         />
       </div>
       <div className="form-actions">
         <button 
-          disabled={loading || reps <= 0} 
+          disabled={loading} 
           className="btn btn--primary">
           {loading ? 'Сохранение...' : 'Подтвердить'}
         </button>

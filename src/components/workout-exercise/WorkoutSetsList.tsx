@@ -1,17 +1,44 @@
-import type { WorkoutSet } from "../../domain/types";
+import { useState } from "react";
+import type { WorkoutExercise, WorkoutSet } from "../../domain/types"
+import { WorkoutSetItem } from "./WorkoutSetItem";
+import { WorkoutSetForm } from "./WorkoutSetForm";
 
-export const WorkoutSetsList = ({sets, isEditing}: { 
-  sets: WorkoutSet[],
-  isEditing: Boolean
+export const WorkoutSetsList = ({workoutExercise, onEdit}: {
+  workoutExercise: WorkoutExercise,
+  onEdit: (setData: WorkoutSet) => Promise<unknown>,
 }) => {
-  if (!sets.length && isEditing) return;
+  const [editingSetId, setEditingSetId] = useState<WorkoutSet['id'] | null>(null);
+  const [focusField, setFocusField] = useState<'weight' | 'reps'>('weight');
 
-  else if (!sets.length) return <p>Подходов не добавлено</p>;
+  if (!workoutExercise.sets.length) return <p>Подходов не добавлено</p>;
+
+  const handleEdit = (setId: WorkoutSet['id'], focusField: 'weight' | 'reps') => {
+    setEditingSetId(setId);
+    setFocusField(focusField);
+  }
 
   return (
     <div className="workout-sets-list">
       <ol>
-        {sets.map((set) => <li key={set.id}>{set.weight ? set.weight : 0} кг X {set.reps}{set.rpe ? ` | RPE: ${set.rpe}` : ''}</li>)}
+        {workoutExercise.sets.map((set, index) => <li key={set.id}>
+          {editingSetId === set.id 
+            ? <WorkoutSetForm  
+                onEdit={(setData) => onEdit({id: set.id, ...setData})}
+                onClose={() => setEditingSetId(null)}
+                initValues={{
+                  weight: set.weight,
+                  reps: set.reps
+                }}
+                focusField={focusField}
+              />
+            : <WorkoutSetItem
+                listNumber={index + 1} 
+                workoutSet={set} 
+                onEdit={(focusField: 'weight' | 'reps') => handleEdit(set.id, focusField)}
+              />
+          }
+          </li>
+        )}
       </ol>
     </div>
   )

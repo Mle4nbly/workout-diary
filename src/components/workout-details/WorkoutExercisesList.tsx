@@ -16,7 +16,6 @@ export const WorkoutExercisesList = ({ workoutExercises, exercises, onDelete }: 
         {workoutExercises.map(workoutExercise => 
           <WorkoutExerciseItem 
             key={workoutExercise.id}
-
             workoutExercise={workoutExercise} 
             exerciseName={getExerciseName(exercises, workoutExercise.exerciseId)} 
             onDelete={onDelete}
