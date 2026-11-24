@@ -1,19 +1,23 @@
 import { useState } from "react";
-import type { WorkoutSet } from "../../domain/types"
+import type { Rpe, WorkoutSet } from "../../domain/types"
 
-export const WorkoutSetForm = ({onEdit, onClose, initValues, focusField}: {
+export const WorkoutSetForm = ({onEdit, onClose, loading, initValues, focusField}: {
   onEdit: (workoutSet: Omit<WorkoutSet, 'id'>) => Promise<unknown>,
   onClose: () => void,
+  loading: boolean,
   initValues: {
     weight: number,
-    reps: number
+    reps: number,
+    rpe: WorkoutSet['rpe']
   },
-  focusField: 'weight' | 'reps'
+  focusField: 'weight' | 'reps' | 'rpe'
 }) => {
   const [weightValue, setWeightValue] = useState('');
   const [repsValue, setRepsValue] = useState('');
+  const [rpeValue, setRpeValue] = useState<WorkoutSet['rpe']>(initValues.rpe);
 
-  const [loading, setLoading] = useState(false);
+  const [rpeIsOpen, setRpeIsOpen] = useState(focusField === 'rpe');
+
   const [error, setError] = useState<string | null>(null)
 
   const weight = weightValue === '' ? initValues.weight : Number(weightValue.replace(',', '.'));
@@ -21,11 +25,7 @@ export const WorkoutSetForm = ({onEdit, onClose, initValues, focusField}: {
 
   const handleSubmit = (e: React.SubmitEvent) => {
     e.preventDefault();
-
-    setError(null);
-    setLoading(true);
-
-    onEdit({ weight,reps })
+    onEdit({ weight, reps, rpe: rpeValue })
       .then(() => {
         onClose();
       })
@@ -37,11 +37,17 @@ export const WorkoutSetForm = ({onEdit, onClose, initValues, focusField}: {
 
         setError('Неизвестная ошибка');
       })
-      .finally(() => {
-        setLoading(false);
-      })
   }
    
+  const handleRpeChange = (rpe: Rpe) => {
+    if (rpe === rpeValue) {
+      setRpeValue(undefined);
+      return;
+    };
+
+    setRpeValue(rpe);
+  }
+
   const handleWeightChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
 
@@ -60,41 +66,85 @@ export const WorkoutSetForm = ({onEdit, onClose, initValues, focusField}: {
 
   return (
     <form noValidate className="workout-set-form" onSubmit={(e) => handleSubmit(e)}>
-      <div className="input-field">
-        <input
-          aria-label="Вес"
-          name="weight"
-          type="text"
-          inputMode="decimal"
-          placeholder={`${initValues.weight}`}
-          value={weightValue}
-          autoFocus={focusField === 'weight'}
-          onChange={(e) => handleWeightChange(e)}
-          onBlur={(e) => setWeightValue(e.target.value.replace(/[.,]$/, ''))}
-        />
-        <span>кг</span>
-      </div>
-      <span>X</span>
-      <div className="input-field">
-        <input
-          aria-label="Повторы"
-          name="reps"
-          type="text"
-          inputMode="numeric" 
-          placeholder={`${initValues.reps}`}
-          value={repsValue}
-          autoFocus={focusField === 'reps'}
-          onChange={(e) => handleRepsChange(e)}
-        />
-      </div>
-      <div className="form-actions">
+      <div className="workout-set-form__values">
+        <div className="input-field">
+          <input
+            disabled={loading}
+            aria-label="Вес"
+            name="weight"
+            type="text"
+            inputMode="decimal"
+            placeholder={`${initValues.weight}`}
+            value={weightValue}
+            autoFocus={focusField === 'weight'}
+            onChange={(e) => handleWeightChange(e)}
+            onBlur={(e) => setWeightValue(e.target.value.replace(/[.,]$/, ''))}
+          />
+        </div>
+        <span aria-hidden="true">кг</span>
+        <span aria-hidden="true">X</span>
+
+        <div className="input-field">
+          <input
+            disabled={loading}
+            aria-label="Повторения"
+            name="reps"
+            type="text"
+            inputMode="numeric" 
+            placeholder={`${initValues.reps}`}
+            value={repsValue}
+            autoFocus={focusField === 'reps'}
+            onChange={(e) => handleRepsChange(e)}
+          />
+        </div>
+
         <button 
-          disabled={loading} 
-          className="btn btn--primary">
-          {loading ? 'Сохранение...' : 'Подтвердить'}
+          disabled={loading}
+          type="button"
+          aria-expanded={rpeIsOpen}
+          className={`btn btn--${rpeValue ? 'primary' : 'secondary'}`}
+          onClick={() => setRpeIsOpen((prev) => !prev)}
+        >
+          {rpeValue
+            ? `RPE ${rpeValue}`
+            : `RPE`
+          }
         </button>
-        <button disabled={loading} type="button" className="btn btn--secondary" onClick={onClose}>X</button>
+
+        <div className="form-actions">
+          <button 
+            disabled={loading} 
+            className="btn btn--primary">
+            {loading ? 'Сохранение...' : 'Подтвердить'}
+          </button>
+
+          <button 
+            disabled={loading} 
+            type="button" 
+            className="btn btn--secondary" 
+            onClick={onClose}
+          >
+            Отменить
+          </button>
+        </div>
       </div>
+
+      { rpeIsOpen &&
+        <div className="workout-set-form__rpe">
+          {[6, 7, 8, 9, 10].map((rpe) => 
+            <button 
+              key={rpe}
+              disabled={loading}
+              aria-pressed={rpeValue === rpe}
+              className="btn"
+              onClick={() => handleRpeChange(rpe as Rpe)}
+              type="button"
+            >
+              {rpe}
+            </button>
+          )}
+        </div>
+      }
 
       {error && <div role="alert" className="error-container">{error}</div>}
     </form>

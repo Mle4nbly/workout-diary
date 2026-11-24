@@ -14,7 +14,7 @@ export type Exercise = {
 
 export type WorkoutSet = {
   id: string,
-  weight: number,
+  weight?: number,
   reps: number,
   rpe?: Rpe,
   note?: string, 

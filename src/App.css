@@ -15,6 +15,15 @@ ol {
   padding-left: 1rem;
 }
 
+a {
+  text-decoration: none;
+
+  &:visited {
+    color: inherit; 
+  }
+}
+
+
 .btn {
   cursor: pointer;
   background-color: rgb(67, 67, 67);
@@ -28,6 +37,22 @@ ol {
   padding: .25rem .75rem;
 
   font-size: .9rem;
+
+  &.btn--primary {
+    background-color: rgb(100, 100, 255);
+  }
+
+  &.btn--secondary {
+    background-color: rgb(90, 90, 90);
+  }
+
+  &[aria-pressed="true"] {
+    background-color: rgb(100, 100, 255);
+  }
+
+  &.btn--danger {
+    background-color: rgb(255, 42, 42);
+  }
 
   &:disabled {
     cursor: no-drop;
@@ -48,7 +73,7 @@ ol {
       color: inherit;
 
       &.active {
-        color: rgb(0, 0, 255);
+        color: rgb(100, 100, 255);
       }
     }
   }
@@ -218,23 +243,35 @@ ol {
 
 .workout-set-form {
   display: flex;
+  flex-direction: column;
   gap: .5rem;
-  align-items: flex-end;
+}
+
+.workout-set-form__values {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
 
   .input-field {
     display: flex;
-    align-items: flex-end;
-    width: 100px;
+    align-items: center;
+    width: 50px;
+    gap: .2rem;
 
     input {
       width: 100%;
       background-color: rgba(255, 255, 255, 0);
-      border: none;
-      padding: 0;
+      padding: .2rem .4rem;
       font-size: 1rem;
-      line-height: 1rem;
 
+      border: none;
+      border-bottom: 2px solid rgb(255, 255, 255);
       outline: none;
+
+      &:focus-visible {
+        color: rgb(100, 100, 255);
+        border-bottom-color: rgb(100, 100, 255);
+      }
     }
   }
 }
@@ -244,4 +281,18 @@ ol {
   flex-direction: column;
   gap: .5rem;
   align-items: flex-start;
+}
+
+.workout-set-item {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+}
+
+.workout-set-item__btn {
+  cursor: text;
+  border: none;
+  background-color: rgba(255, 255, 255, 0);
+
+  font: inherit;
 }
