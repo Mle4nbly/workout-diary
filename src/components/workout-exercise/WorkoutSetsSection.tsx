@@ -4,20 +4,18 @@ import { addSet, editSet, findNextWorkoutExerciseId, removeSet } from "../../dom
 import { Link } from "react-router";
 import { WorkoutSetsList } from "./WorkoutSetsList";
 
-export const WorkoutSetsSection = ({workout, workoutExercise, workoutExerciseName, onChange}: {
+export const WorkoutSetsSection = ({workout, workoutExercise, saving, onChange}: {
   workout: Workout,
   workoutExercise: WorkoutExercise,
-  workoutExerciseName: string,
+  saving: boolean,
   onChange: (workoutData: Workout) => Promise<unknown>
 }) => {
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null)
 
   const nextWorkoutExerciseId = findNextWorkoutExerciseId(workout, workoutExercise.id);
 
   const handleAdd = () => {
     setError(null);
-    setLoading(true);
 
     return onChange(addSet(workout, workoutExercise.id, {
       id: crypto.randomUUID(),
@@ -31,40 +29,25 @@ export const WorkoutSetsSection = ({workout, workoutExercise, workoutExerciseNam
         }
 
         setError('Неизвестная ошибка');
-      })
-      .finally(() => {
-        setLoading(false);
-      })
+      });
   };
 
   const handleEdit = (setData: WorkoutSet) => {
     setError(null);
-    setLoading(true);
 
-    return onChange(editSet(workout, workoutExercise.id, setData))
-      .finally(() => {
-        setLoading(false);
-      })
+    return onChange(editSet(workout, workoutExercise.id, setData));
   };
 
   const handleDelete = (setId: WorkoutSet['id']) => {
     setError(null);
-    setLoading(true);
 
-    return onChange(removeSet(workout, workoutExercise.id, setId))
-      .finally(() => {
-        setLoading(false);
-      })
+    return onChange(removeSet(workout, workoutExercise.id, setId));
   };
 
   return (
     <div className="workout-sets-section">
-      <header className="workout-exercise-view__header">
-        <h1>{workoutExerciseName}</h1>
-        <Link className="btn btn--secondary" to={`/workouts/${workout.id}`}>Вернуться</Link>
-      </header>
       <WorkoutSetsList
-        loading={loading}
+        saving={saving}
         workoutExercise={workoutExercise} 
         onEdit={handleEdit}
         onDelete={handleDelete}
@@ -83,7 +66,7 @@ export const WorkoutSetsSection = ({workout, workoutExercise, workoutExerciseNam
             : 'К тренировке'
           }
         </Link>
-        <button disabled={loading} className="btn btn--secondary" onClick={handleAdd}>
+        <button disabled={saving} className="btn btn--secondary" onClick={handleAdd}>
           Добавить подход
         </button>
       </div>

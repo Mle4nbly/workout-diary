@@ -4,9 +4,10 @@ import { getWorkout, updateWorkout } from "../api/workouts";
 import { HttpError } from "../api/http";
 
 export const useWorkout = (id: string) => {
-  const [workout, setWorkout] = useState<Workout | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const [workout, setWorkout] = useState<Workout | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -36,12 +37,18 @@ export const useWorkout = (id: string) => {
   }, [id])
 
   const saveWorkout = (workoutData: Workout) => {
-    return updateWorkout(workoutData.id, workoutData).then((workout) => {
-      setWorkout(workout);
-    })
+    setSaving(true);
+
+    return updateWorkout(workoutData.id, workoutData)
+      .then((workout) => {
+        setWorkout(workout);
+      })
+      .finally(() => {
+        setSaving(false);
+      })
   }
 
   const notFound = !workout && !loading && !error;
 
-  return { workout, loading, error, notFound, saveWorkout };
+  return { workout, loading, saving, error, notFound, saveWorkout };
 }

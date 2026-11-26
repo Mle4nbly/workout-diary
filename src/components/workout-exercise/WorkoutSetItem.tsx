@@ -1,11 +1,11 @@
 import { useState } from "react"
 import type { WorkoutSet } from "../../domain/types"
 
-export const WorkoutSetItem = ({listNumber, workoutSet, loading, onEdit, onDelete}: {
+export const WorkoutSetItem = ({listNumber, workoutSet, saving, onEdit, onDelete}: {
   listNumber: number,
   workoutSet: WorkoutSet,
-  loading: boolean,
-  onEdit: (focusField: 'weight' | 'reps' | 'rpe') => void,
+  saving: boolean,
+  onEdit: (mode: 'note' | 'values', focusField?: 'weight' | 'reps' | 'rpe') => void,
   onDelete: (setId: WorkoutSet['id']) => Promise<unknown>
 }) => {
   const [error, setError] = useState<string | null>(null);
@@ -28,36 +28,44 @@ export const WorkoutSetItem = ({listNumber, workoutSet, loading, onEdit, onDelet
     <div className="workout-set-item">
       <button
         aria-label={`Изменить вес ${workoutSet.weight} в подходе ${listNumber}`} 
-        disabled={loading}
+        disabled={saving}
         className="workout-set-item__btn"
-        onClick={() => onEdit('weight')}
+        onClick={() => onEdit('values', 'weight')}
       >
         {workoutSet.weight}кг
       </button>
       <span>x</span> 
       <button 
         aria-label={`Изменить повторения ${workoutSet.reps} в подходе ${listNumber}`} 
-        disabled={loading}
+        disabled={saving}
         className="workout-set-item__btn"
-        onClick={() => onEdit('reps')}
+        onClick={() => onEdit('values', 'reps')}
       >
         {workoutSet.reps}
       </button>
       <button 
         aria-label={`Выбрать RPE ${workoutSet.rpe ? workoutSet.rpe : ''} в подходе ${listNumber}`}
-        disabled={loading}
+        disabled={saving}
         className={`btn btn--${workoutSet.rpe ? 'primary' : 'secondary'}`}
-        onClick={() => onEdit('rpe')}
+        onClick={() => onEdit('values', 'rpe')}
       >
         {workoutSet.rpe 
           ? `RPE ${workoutSet.rpe}`
           : 'RPE'
         }
       </button>
+      <button 
+        aria-label={`${workoutSet.note ? 'Редактировать' : 'Добавить'} заметку в подходе ${listNumber}`}
+        disabled={saving}
+        className={`btn ${workoutSet.note ? 'btn--primary' : 'btn--secondary'}`}
+        onClick={() => onEdit('note')}
+      >
+        Заметка
+      </button>
       <button
         className="btn btn--danger"
         aria-label={`Удалить подход ${listNumber}`}
-        disabled={loading}
+        disabled={saving}
         onClick={handleDelete}
       >
         Удалить

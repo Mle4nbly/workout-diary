@@ -37,20 +37,18 @@
           "sets": [
             {
               "id": "7abe0d4b-7388-4d4b-bae2-16e8822380f9",
-              "weight": 1,
-              "reps": 0
+              "weight": 123,
+              "reps": 123,
+              "note": "123",
+              "rpe": 9
             }
-          ]
+          ],
+          "note": "12312312"
         },
         {
           "id": "898a4009-3d24-45ed-8ff1-09a544ea1f13",
           "exerciseId": "6ECMd-5fWSU",
           "sets": [
-            {
-              "id": "b868fa40-a3f8-49cb-b10a-a40e8391e62c",
-              "weight": 5,
-              "reps": 5
-            },
             {
               "id": "3f553824-84f0-4730-9801-c167e044b0e0",
               "weight": 5,
@@ -60,13 +58,9 @@
               "id": "3903d63a-6f84-4cf4-bc2e-d3d7e3a489c1",
               "weight": 5,
               "reps": 5
-            },
-            {
-              "id": "8e0a1766-27ec-4ce3-8a88-fd677e0b80aa",
-              "weight": 5,
-              "reps": 5
             }
-          ]
+          ],
+          "note": "123123"
         }
       ],
       "startedAt": "2026-10-15T10:00:00Z",

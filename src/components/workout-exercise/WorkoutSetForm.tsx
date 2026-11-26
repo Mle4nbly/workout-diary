@@ -1,10 +1,10 @@
 import { useState } from "react";
 import type { Rpe, WorkoutSet } from "../../domain/types"
 
-export const WorkoutSetForm = ({onEdit, onClose, loading, initValues, focusField}: {
+export const WorkoutSetForm = ({onEdit, onClose, saving, initValues, focusField}: {
   onEdit: (workoutSet: Omit<WorkoutSet, 'id'>) => Promise<unknown>,
   onClose: () => void,
-  loading: boolean,
+  saving: boolean,
   initValues: {
     weight: number,
     reps: number,
@@ -69,7 +69,7 @@ export const WorkoutSetForm = ({onEdit, onClose, loading, initValues, focusField
       <div className="workout-set-form__values">
         <div className="input-field">
           <input
-            disabled={loading}
+            disabled={saving}
             aria-label="Вес"
             name="weight"
             type="text"
@@ -86,7 +86,7 @@ export const WorkoutSetForm = ({onEdit, onClose, loading, initValues, focusField
 
         <div className="input-field">
           <input
-            disabled={loading}
+            disabled={saving}
             aria-label="Повторения"
             name="reps"
             type="text"
@@ -99,7 +99,7 @@ export const WorkoutSetForm = ({onEdit, onClose, loading, initValues, focusField
         </div>
 
         <button 
-          disabled={loading}
+          disabled={saving}
           type="button"
           aria-expanded={rpeIsOpen}
           className={`btn btn--${rpeValue ? 'primary' : 'secondary'}`}
@@ -113,13 +113,13 @@ export const WorkoutSetForm = ({onEdit, onClose, loading, initValues, focusField
 
         <div className="form-actions">
           <button 
-            disabled={loading} 
+            disabled={saving} 
             className="btn btn--primary">
-            {loading ? 'Сохранение...' : 'Подтвердить'}
+            {saving ? 'Сохранение...' : 'Подтвердить'}
           </button>
 
           <button 
-            disabled={loading} 
+            disabled={saving} 
             type="button" 
             className="btn btn--secondary" 
             onClick={onClose}
@@ -134,7 +134,7 @@ export const WorkoutSetForm = ({onEdit, onClose, loading, initValues, focusField
           {[6, 7, 8, 9, 10].map((rpe) => 
             <button 
               key={rpe}
-              disabled={loading}
+              disabled={saving}
               aria-pressed={rpeValue === rpe}
               className="btn"
               onClick={() => handleRpeChange(rpe as Rpe)}

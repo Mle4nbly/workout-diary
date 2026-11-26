@@ -3,12 +3,13 @@ import { WorkoutNotFound } from "../workout-details/WorkoutNotFound"
 import { Link } from "react-router"
 import { useWorkoutExercise } from "../../hooks/useWorkoutExercise"
 import { WorkoutSetsSection } from "./WorkoutSetsSection"
+import { WorkoutExerciseHeader } from "./WorkoutExerciseHeader"
 
 export const WorkoutExerciseView = ({id, workoutExerciseId}: {
   id: Workout['id'],
   workoutExerciseId: WorkoutExercise['id'],
 }) => {
-  const { workout, workoutExercise, workoutExerciseName, loading, error, workoutNotFound, exerciseNotFound, saveWorkout } = useWorkoutExercise(id, workoutExerciseId)
+  const { workout, workoutExercise, workoutExerciseName, loading, saving, error, workoutNotFound, exerciseNotFound, saveWorkout } = useWorkoutExercise(id, workoutExerciseId)
 
   let content;
 
@@ -24,12 +25,22 @@ export const WorkoutExerciseView = ({id, workoutExerciseId}: {
   </div>;
 
   else {
-    content = <WorkoutSetsSection 
-      workout={workout} 
-      workoutExercise={workoutExercise} 
-      workoutExerciseName={workoutExerciseName} 
-      onChange={saveWorkout}
-    />
+    content = <>
+      <WorkoutExerciseHeader
+        workout={workout}
+        workoutExercise={workoutExercise}
+        workoutExerciseName={workoutExerciseName}
+        saving={saving}
+        onSave={saveWorkout}
+      />
+      <WorkoutSetsSection 
+        workout={workout} 
+        workoutExercise={workoutExercise}
+        saving={saving}
+        onChange={saveWorkout}
+      />
+    </>
+    
   }
 
   return (
