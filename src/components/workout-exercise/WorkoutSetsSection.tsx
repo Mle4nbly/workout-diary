@@ -4,11 +4,11 @@ import { addSet, editSet, findNextWorkoutExerciseId, removeSet } from "../../dom
 import { Link } from "react-router";
 import { WorkoutSetsList } from "./WorkoutSetsList";
 
-export const WorkoutSetsSection = ({workout, workoutExercise, saving, onChange}: {
+export const WorkoutSetsSection = ({workout, workoutExercise, saving, onSave}: {
   workout: Workout,
   workoutExercise: WorkoutExercise,
   saving: boolean,
-  onChange: (workoutData: Workout) => Promise<unknown>
+  onSave: (workoutData: Workout) => Promise<unknown>
 }) => {
   const [error, setError] = useState<string | null>(null)
 
@@ -17,7 +17,7 @@ export const WorkoutSetsSection = ({workout, workoutExercise, saving, onChange}:
   const handleAdd = () => {
     setError(null);
 
-    return onChange(addSet(workout, workoutExercise.id, {
+    return onSave(addSet(workout, workoutExercise.id, {
       id: crypto.randomUUID(),
       weight: workoutExercise.sets.at(-1)?.weight ?? 0,
       reps: workoutExercise.sets.at(-1)?.reps ?? 0,
@@ -32,16 +32,16 @@ export const WorkoutSetsSection = ({workout, workoutExercise, saving, onChange}:
       });
   };
 
-  const handleEdit = (setData: WorkoutSet) => {
+  const handleSave = (setData: WorkoutSet) => {
     setError(null);
 
-    return onChange(editSet(workout, workoutExercise.id, setData));
+    return onSave(editSet(workout, workoutExercise.id, setData));
   };
 
   const handleDelete = (setId: WorkoutSet['id']) => {
     setError(null);
 
-    return onChange(removeSet(workout, workoutExercise.id, setId));
+    return onSave(removeSet(workout, workoutExercise.id, setId));
   };
 
   return (
@@ -49,7 +49,7 @@ export const WorkoutSetsSection = ({workout, workoutExercise, saving, onChange}:
       <WorkoutSetsList
         saving={saving}
         workoutExercise={workoutExercise} 
-        onEdit={handleEdit}
+        onSave={handleSave}
         onDelete={handleDelete}
       />
       {error && <div role="alert" className="error-container">{error}</div>}

@@ -37,7 +37,7 @@ export const WorkoutExerciseView = ({id, workoutExerciseId}: {
         workout={workout} 
         workoutExercise={workoutExercise}
         saving={saving}
-        onChange={saveWorkout}
+        onSave={saveWorkout}
       />
     </>
     

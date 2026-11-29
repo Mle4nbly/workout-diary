@@ -283,13 +283,14 @@ a {
   align-items: flex-start;
 }
 
-.workout-set-item {
+.workout-set-row {
   display: flex;
+  flex-direction: column;
+
   gap: .5rem;
-  align-items: center;
 }
 
-.workout-set-item__btn {
+.workout-set-values__btn {
   cursor: text;
   border: none;
   background-color: rgba(255, 255, 255, 0);
@@ -299,4 +300,12 @@ a {
 
 .textarea-field__limit--danger { 
   color: rgb(255, 42, 42);
+}
+
+.workout-set-row__main {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  gap: .5rem;
 }

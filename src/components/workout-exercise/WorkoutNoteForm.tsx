@@ -1,36 +1,21 @@
 import { useId, useState } from "react"
 import type { WorkoutExercise } from "../../domain/types"
 
-export const NoteForm = ({initValue, saving, label, onSubmit, onClose}: {
+export const WorkoutNoteForm = ({initValue, saving, label, onSubmit, onClose}: {
   initValue?: string,
-  saving: boolean,
   label: string,
-  onSubmit: (noteData: WorkoutExercise['note']) => Promise<unknown>,
+  saving: boolean,
+  onSubmit: (noteData: WorkoutExercise['note']) => Promise<unknown>
   onClose: () => void
 }) => {
   const id = useId();
 
   const [value, setValue] = useState<string>(initValue ? initValue : '');
 
-  const [error, setError] = useState<string | null>(null)
-
   const handleSubmit = (e: React.SubmitEvent) => {
     e.preventDefault();
 
-    setError(null);
-
     onSubmit(value.trim() ? value.trim() : undefined)
-      .then(() => {
-        onClose();
-      })
-      .catch((error) => {
-        if (error instanceof Error) {
-          setError(error.message);
-          return;
-        }
-
-        setError('Неизвестная ошибка');
-      })
   }
 
   const blocked = (!value.trim() && !initValue) || value.trim() === initValue;
@@ -77,7 +62,6 @@ export const NoteForm = ({initValue, saving, label, onSubmit, onClose}: {
           </button>
         </div>
       </div>
-      {error && <div role="alert" className="error-container">{error}</div>}
     </form>
   )
 }

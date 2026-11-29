@@ -1,51 +1,25 @@
 import { useState } from "react";
-import type { Rpe, WorkoutSet } from "../../domain/types"
+import type { WorkoutSet } from "../../domain/types"
 
-export const WorkoutSetForm = ({onEdit, onClose, saving, initValues, focusField}: {
-  onEdit: (workoutSet: Omit<WorkoutSet, 'id'>) => Promise<unknown>,
-  onClose: () => void,
-  saving: boolean,
+export const WorkoutSetValuesForm = ({saving, initValues, focusField, onSubmit, onClose}: {
   initValues: {
     weight: number,
-    reps: number,
-    rpe: WorkoutSet['rpe']
+    reps: number
   },
-  focusField: 'weight' | 'reps' | 'rpe'
+  focusField: 'weight' | 'reps',
+  saving: boolean,
+  onSubmit: (setData: Omit<WorkoutSet, 'id' | 'rpe' | 'note'>) => Promise<unknown>,
+  onClose: () => void,
 }) => {
   const [weightValue, setWeightValue] = useState('');
   const [repsValue, setRepsValue] = useState('');
-  const [rpeValue, setRpeValue] = useState<WorkoutSet['rpe']>(initValues.rpe);
-
-  const [rpeIsOpen, setRpeIsOpen] = useState(focusField === 'rpe');
-
-  const [error, setError] = useState<string | null>(null)
 
   const weight = weightValue === '' ? initValues.weight : Number(weightValue.replace(',', '.'));
   const reps = repsValue === '' ? initValues.reps : Number(repsValue);  
 
   const handleSubmit = (e: React.SubmitEvent) => {
     e.preventDefault();
-    onEdit({ weight, reps, rpe: rpeValue })
-      .then(() => {
-        onClose();
-      })
-      .catch((error) => {
-        if (error instanceof Error) {
-          setError(error.message);
-          return;
-        }
-
-        setError('Неизвестная ошибка');
-      })
-  }
-   
-  const handleRpeChange = (rpe: Rpe) => {
-    if (rpe === rpeValue) {
-      setRpeValue(undefined);
-      return;
-    };
-
-    setRpeValue(rpe);
+    onSubmit({ weight, reps })
   }
 
   const handleWeightChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -97,20 +71,6 @@ export const WorkoutSetForm = ({onEdit, onClose, saving, initValues, focusField}
             onChange={(e) => handleRepsChange(e)}
           />
         </div>
-
-        <button 
-          disabled={saving}
-          type="button"
-          aria-expanded={rpeIsOpen}
-          className={`btn btn--${rpeValue ? 'primary' : 'secondary'}`}
-          onClick={() => setRpeIsOpen((prev) => !prev)}
-        >
-          {rpeValue
-            ? `RPE ${rpeValue}`
-            : `RPE`
-          }
-        </button>
-
         <div className="form-actions">
           <button 
             disabled={saving} 
@@ -128,25 +88,6 @@ export const WorkoutSetForm = ({onEdit, onClose, saving, initValues, focusField}
           </button>
         </div>
       </div>
-
-      { rpeIsOpen &&
-        <div className="workout-set-form__rpe">
-          {[6, 7, 8, 9, 10].map((rpe) => 
-            <button 
-              key={rpe}
-              disabled={saving}
-              aria-pressed={rpeValue === rpe}
-              className="btn"
-              onClick={() => handleRpeChange(rpe as Rpe)}
-              type="button"
-            >
-              {rpe}
-            </button>
-          )}
-        </div>
-      }
-
-      {error && <div role="alert" className="error-container">{error}</div>}
     </form>
   )
 }
