@@ -2,9 +2,10 @@ import { getExerciseName } from "../../domain/exercises";
 import type { Exercise, WorkoutExercise } from "../../domain/types"
 import { WorkoutExerciseItem } from "./WorkoutExerciseItem";
 
-export const WorkoutExercisesList = ({ workoutExercises, exercises, onDelete }: { 
+export const WorkoutExercisesList = ({ workoutExercises, exercises, saving, onDelete }: { 
   workoutExercises: WorkoutExercise[], 
   exercises: Exercise[],
+  saving: boolean,
   onDelete: (workoutExerciseId: WorkoutExercise['id']) => Promise<unknown>
 }) => {
 
@@ -17,6 +18,7 @@ export const WorkoutExercisesList = ({ workoutExercises, exercises, onDelete }: 
           <WorkoutExerciseItem 
             key={workoutExercise.id}
             workoutExercise={workoutExercise} 
+            saving={saving}
             exerciseName={getExerciseName(exercises, workoutExercise.exerciseId)} 
             onDelete={onDelete}
           />

@@ -5,9 +5,10 @@ import { WorkoutExercisesList } from "./WorkoutExercisesList"
 import { WorkoutExerciseForm } from "./WorkoutExerciseForm";
 import { addExercise, removeExercise } from "../../domain/workout";
 
-export const WorkoutExercisesSection = ({ workout, onChange }: { 
+export const WorkoutExercisesSection = ({ workout, saving, onSave }: { 
   workout: Workout,
-  onChange: (workoutData: Workout) => Promise<unknown>
+  saving: boolean,
+  onSave: (workoutData: Workout) => Promise<unknown>
 }) => {
   const { exercises, loading, error } = useExercises();
   
@@ -20,11 +21,11 @@ export const WorkoutExercisesSection = ({ workout, onChange }: {
       sets: []
     };
 
-    return onChange(addExercise(workout, workoutExercise));
+    return onSave(addExercise(workout, workoutExercise));
   }
 
   const handleDelete = (workoutExerciseId: WorkoutExercise['id']) => {
-    return onChange(removeExercise(workout, workoutExerciseId));
+    return onSave(removeExercise(workout, workoutExerciseId));
   };
 
   let content;
@@ -34,9 +35,15 @@ export const WorkoutExercisesSection = ({ workout, onChange }: {
   else if (error) content = <div className="error-container" role="alert">Ошибка: {error}</div>
 
   else content = <>
-    <WorkoutExercisesList workoutExercises={workout.exercises} exercises={exercises} onDelete={handleDelete}/>
-    {!isEditing && <button className="btn btn--primary" onClick={() => setIsEditing(true)}>Добавить упражнение</button>}
-    {isEditing && <WorkoutExerciseForm exercises={exercises} onAdd={handleAdd} onClose={() => setIsEditing(false)}/>}
+    <WorkoutExercisesList workoutExercises={workout.exercises} exercises={exercises} saving={saving} onDelete={handleDelete}/>
+    {!isEditing && <button 
+        className="btn btn--secondary" 
+        disabled={saving}
+        onClick={() => setIsEditing(true)}
+      >
+        Добавить упражнение
+      </button>}
+    {isEditing && <WorkoutExerciseForm exercises={exercises} saving={saving} onAdd={handleAdd} onClose={() => setIsEditing(false)}/>}
   </>
 
   return (

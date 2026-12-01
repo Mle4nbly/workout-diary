@@ -43,23 +43,6 @@
               "rpe": 9
             }
           ]
-        },
-        {
-          "id": "898a4009-3d24-45ed-8ff1-09a544ea1f13",
-          "exerciseId": "6ECMd-5fWSU",
-          "sets": [
-            {
-              "id": "3f553824-84f0-4730-9801-c167e044b0e0",
-              "weight": 5,
-              "reps": 5
-            },
-            {
-              "id": "3903d63a-6f84-4cf4-bc2e-d3d7e3a489c1",
-              "weight": 5,
-              "reps": 5
-            }
-          ],
-          "note": "123123123"
         }
       ],
       "startedAt": "2026-10-15T10:00:00Z",
@@ -110,13 +93,54 @@
       "id": "4",
       "name": "Lower B",
       "exercises": [],
-      "startedAt": "2026-10-21T10:00:00Z"
+      "startedAt": "2026-10-21T10:00:00Z",
+      "finishedAt": "2026-12-01T16:23:42.535Z"
     },
     {
       "name": "Тренировка 14 ноября",
       "exercises": [],
       "startedAt": "2026-11-14T10:38:00.362Z",
-      "id": "XVMAlhWF38Q"
+      "id": "XVMAlhWF38Q",
+      "finishedAt": "2026-12-01T16:23:09.356Z"
+    },
+    {
+      "name": "Тренировка 1 декабря",
+      "exercises": [
+        {
+          "id": "214f181b-c3fe-454e-af6c-98cbdcaf54b6",
+          "exerciseId": "Blj3Vv6V3dU",
+          "sets": [
+            {
+              "id": "88ee9fc0-bab4-4b8e-91b5-8921ad22fa96",
+              "weight": 12,
+              "reps": 12,
+              "rpe": 9,
+              "note": "12"
+            }
+          ]
+        }
+      ],
+      "startedAt": "2026-12-01T16:24:31.071Z",
+      "id": "n_BXP4KRAfg",
+      "finishedAt": "2026-12-01T16:25:16.794Z"
+    },
+    {
+      "name": "Тренировка 1 декабря",
+      "exercises": [
+        {
+          "id": "1bed33c8-3635-4bb4-a510-7f55439cca92",
+          "exerciseId": "6ECMd-5fWSU",
+          "sets": []
+        },
+        {
+          "id": "74c814b9-0880-4789-a75c-b1ac942e39d5",
+          "exerciseId": "Blj3Vv6V3dU",
+          "sets": []
+        }
+      ],
+      "startedAt": "2026-12-01T16:27:27.678Z",
+      "id": "LDdLnlhQMsM",
+      "finishedAt": "2026-12-01T16:27:47.117Z"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

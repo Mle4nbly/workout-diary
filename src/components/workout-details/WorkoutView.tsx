@@ -1,10 +1,11 @@
 import { useWorkout } from "../../hooks/useWorkout"
+import { WorkoutActions } from "./WorkoutActions";
 import { WorkoutExercisesSection } from "./WorkoutExercisesSection";
 import { WorkoutHeader } from "./WorkoutHeader";
 import { WorkoutNotFound } from "./WorkoutNotFound";
 
 export const WorkoutView = ({ id }: { id: string }) => {
-  const { workout, loading, error, notFound, saveWorkout } = useWorkout(id);
+  const { workout, loading, error, notFound, saving, saveWorkout } = useWorkout(id);
 
   let content;
 
@@ -18,7 +19,8 @@ export const WorkoutView = ({ id }: { id: string }) => {
     <h1>{workout.name}</h1>
     <div className="workout-view__content">
       <WorkoutHeader workout={workout}/>
-      <WorkoutExercisesSection workout={workout} onChange={saveWorkout}/>
+      <WorkoutExercisesSection workout={workout} saving={saving} onSave={saveWorkout}/>
+      <WorkoutActions workout={workout} saving={saving} onSave={saveWorkout}/>
     </div>
   </>
 

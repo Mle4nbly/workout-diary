@@ -2,12 +2,13 @@ import { useState } from "react";
 import type { Exercise, WorkoutExercise } from "../../domain/types"
 import { Link, useParams } from "react-router";
 
-export const WorkoutExerciseItem = ({ workoutExercise, exerciseName, onDelete }: {
+export const WorkoutExerciseItem = ({ workoutExercise, exerciseName, saving, onDelete }: {
   workoutExercise: WorkoutExercise,
   exerciseName: Exercise['name'],
+  saving: boolean,
   onDelete: (workoutExerciseId: WorkoutExercise['id']) => Promise<unknown>
 }) => {
-  const [loading, setLoading] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const { id } = useParams();
@@ -18,11 +19,11 @@ export const WorkoutExerciseItem = ({ workoutExercise, exerciseName, onDelete }:
     }
 
     setError(null);
-    setLoading(true);
+    setDeleting(true);
 
     onDelete(workoutExercise.id)
       .catch((error) => {
-        setLoading(false);
+        setDeleting(false);
 
         if (error instanceof Error) {
           setError(error.message);
@@ -41,10 +42,10 @@ export const WorkoutExerciseItem = ({ workoutExercise, exerciseName, onDelete }:
         <button 
           aria-label={`Удалить ${exerciseName}`}
           className="btn btn--danger"
-          disabled={loading}  
+          disabled={saving}  
           onClick={handleDelete}
         >
-          {loading ? 'Удаление...' : "Удалить"}
+          {deleting ? 'Удаление...' : "Удалить"}
         </button>
         {error && <div className="error-container" role="alert" >{error}</div>}
       </div>
