@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { getWorkouts } from "../api/workouts";
+import { getWorkouts, deleteWorkout } from "../api/workouts";
 import type { Workout } from "../domain/types";
 
 export const useWorkouts = () => {
@@ -40,5 +40,12 @@ export const useWorkouts = () => {
     return () => abortRef.current?.abort();
   }, [loadWorkouts])
 
-  return { workouts, loading, error };
+  const removeWorkout = (id: Workout['id']) => {
+    return deleteWorkout(id)
+      .then(() => {
+        setWorkouts((prev) => prev.filter((workout) => workout.id !== id))
+      })
+  }
+
+  return { workouts, loading, error, removeWorkout };
 }

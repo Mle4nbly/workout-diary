@@ -11,14 +11,14 @@ export const WorkoutExercisesSection = ({ workout, saving, onSave }: {
   onSave: (workoutData: Workout) => Promise<unknown>
 }) => {
   const { exercises, loading, error } = useExercises();
-  
+
   const [isEditing, setIsEditing] = useState(false);
 
   const handleAdd = (exerciseId: Exercise['id']) => {
     const workoutExercise: WorkoutExercise = {
       id: crypto.randomUUID(),
       exerciseId,
-      sets: []
+      sets: [],
     };
 
     return onSave(addExercise(workout, workoutExercise));

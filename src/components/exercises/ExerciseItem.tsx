@@ -46,21 +46,23 @@ export const ExerciseItem = ({ exercise, onDelete, onEdit }: {
 
   return (
     <li>
-      {
-        isEditing 
-        ? <ExerciseForm 
-          onSubmit={handleEdit}
-          initValues={exercise}
-          submitLabel="Сохранить"
-          onClose={() => setIsEditing(false)}
-        />
-        : <div className="exercise-item">
-          <Link to={`/exercises/${id}`}>{name} ({getMuscleGroupName(muscleGroupId)})</Link>
-          <button aria-label={`Редактировать ${name}`} onClick={() => setIsEditing(true)} className="btn btn--secondary">Редактировать</button>
-          <button aria-label={`Удалить ${name}`} disabled={loading} onClick={handleDelete} className="btn btn--danger">{loading ? 'Удаление...' : 'Удалить'}</button>
-          {error && <div className="error-container" role="alert" >{error}</div>}
-        </div>
-      }
+      <div className="exercise-item">
+        {
+          isEditing 
+          ? <ExerciseForm 
+            onSubmit={handleEdit}
+            initValues={exercise}
+            submitLabel="Сохранить"
+            onClose={() => setIsEditing(false)}
+          />
+          : <>
+            <Link to={`/exercises/${id}`}>{name} ({getMuscleGroupName(muscleGroupId)})</Link>
+            <button aria-label={`Редактировать ${name}`} onClick={() => setIsEditing(true)} className="btn btn--secondary">Редактировать</button>
+            <button aria-label={`Удалить ${name}`} disabled={loading} onClick={handleDelete} className="btn btn--danger">{loading ? 'Удаление...' : 'Удалить'}</button>
+            {error && <div className="error-container" role="alert" >{error}</div>}
+          </>
+        }
+      </div>
     </li>
   )
 }
