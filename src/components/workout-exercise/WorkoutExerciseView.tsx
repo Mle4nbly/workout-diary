@@ -21,7 +21,7 @@ export const WorkoutExerciseView = ({id, workoutExerciseId}: {
 
   else if (exerciseNotFound || !workoutExercise || !workoutExerciseName ) content = <div className="not-found workout-exercise-not-found">
     <span>Упражнение не найдено</span>
-    <Link to={`/workouts/${id}`}>Вернуться в тренировку</Link>
+    <Link className="btn btn--primary" to={`/workouts/${id}`}>Вернуться в тренировку</Link>
   </div>;
 
   else {

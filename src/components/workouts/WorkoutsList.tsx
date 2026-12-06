@@ -6,16 +6,14 @@ export const WorkoutsList = ({ workouts, onDelete }: {
   onDelete: (workoutId: Workout['id']) => Promise<unknown>
 }) => {
   return (
-    <div className="workouts-list">
-      <ul>
-        { 
-          [...workouts]
-            .sort((a, b) => Date.parse(b.startedAt) - Date.parse(a.startedAt))
-            .map((workout) => 
-              <WorkoutItem key={workout.id} workout={workout} onDelete={onDelete}/>
-            ) 
-        }
-      </ul>
-    </div>
+    <ul className="workouts-list">
+      { 
+        [...workouts]
+          .sort((a, b) => Date.parse(b.startedAt) - Date.parse(a.startedAt))
+          .map((workout) => 
+            <WorkoutItem key={workout.id} workout={workout} onDelete={onDelete}/>
+          ) 
+      }
+    </ul>
   )
 }

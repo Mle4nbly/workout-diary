@@ -1,9 +1,10 @@
-import { ExerciseView } from "../components/exercises/ExerciseView";
+import { ExercisesView } from "../components/exercises/ExerciseView";
 
 export const ExercisesListPage = () => {
   return (
     <section className="exercises-list-page">
-      <ExerciseView/>
+      <h1>Список упражнений</h1>
+      <ExercisesView/>
     </section>
   )
 }

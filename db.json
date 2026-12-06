@@ -26,6 +26,85 @@
       "id": "zaRDrb_mZ7g"
     }
   ],
-  "workouts": [],
+  "workouts": [
+    {
+      "name": "Тренировка 6 декабря",
+      "exercises": [],
+      "startedAt": "2026-12-06T15:32:35.467Z",
+      "id": "JPEDxUGhBT0"
+    },
+    {
+      "name": "Тренировка 6 декабря",
+      "exercises": [
+        {
+          "id": "d3846933-e70f-47cf-9fea-6f6270be16f7",
+          "exerciseId": "Blj3Vv6V3dU",
+          "sets": [
+            {
+              "id": "95f20692-0d02-43e7-8a32-0b703f4ac43e",
+              "weight": 0,
+              "reps": 0
+            },
+            {
+              "id": "7beec6c8-0af8-4d66-9caf-1ade1f939084",
+              "weight": 0,
+              "reps": 0
+            },
+            {
+              "id": "3b105587-0eaa-40ca-b8d9-5cb86b50c7a4",
+              "weight": 0,
+              "reps": 0
+            },
+            {
+              "id": "7c6dbb68-018c-4b9a-8df5-373445f91ee7",
+              "weight": 0,
+              "reps": 0
+            },
+            {
+              "id": "cdda57ca-2472-4983-95ca-b1ef91c9cac0",
+              "weight": 0,
+              "reps": 0
+            }
+          ],
+          "note": "1123"
+        },
+        {
+          "id": "8f439ab4-6011-4ae8-9e45-7bd50e6f633d",
+          "exerciseId": "6ECMd-5fWSU",
+          "sets": []
+        },
+        {
+          "id": "bf551129-686e-4db5-b597-d58364ae53f2",
+          "exerciseId": "kxAjV5DkEPI",
+          "sets": []
+        }
+      ],
+      "startedAt": "2026-12-06T15:33:55.256Z",
+      "id": "hrME8XF0zdM",
+      "finishedAt": "2026-12-06T15:33:56.744Z"
+    },
+    {
+      "name": "Тренировка 6 декабря",
+      "exercises": [
+        {
+          "id": "0705d0f1-d9ac-465a-b2f8-5268b9aa9fd0",
+          "exerciseId": "Blj3Vv6V3dU",
+          "sets": []
+        },
+        {
+          "id": "88fd2191-21c5-4221-a4b3-7cebd845829d",
+          "exerciseId": "Blj3Vv6V3dU",
+          "sets": []
+        },
+        {
+          "id": "cbf90c4d-0fe9-40af-ad46-1976a2f3e012",
+          "exerciseId": "kxAjV5DkEPI",
+          "sets": []
+        }
+      ],
+      "startedAt": "2026-12-06T16:03:36.129Z",
+      "id": "mJQhQlIVE9I"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

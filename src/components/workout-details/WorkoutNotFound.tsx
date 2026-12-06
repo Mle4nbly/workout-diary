@@ -3,8 +3,8 @@ import { Link } from "react-router";
 export const WorkoutNotFound = () => {
   return (
     <div className="not-found workout-not-found">
-      <span>Тренировка не найдена</span>
-      <Link to="/workouts">Список тренировок</Link>
+      <p>Тренировка не найдена</p>
+      <Link className="btn btn--primary" to="/workouts">Список тренировок</Link>
     </div>
   )
 }

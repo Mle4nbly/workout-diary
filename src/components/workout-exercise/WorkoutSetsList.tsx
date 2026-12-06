@@ -19,21 +19,19 @@ export const WorkoutSetsList = ({workoutExercise, saving, onSave, onDelete}: {
   }
 
   return (
-    <div className="workout-sets-list">
-      <ol>
-        {workoutExercise.sets.map((set, index) => 
-          <WorkoutSetRow 
-            key={set.id} 
-            index={index} 
-            editingSet={editingSet}
-            workoutSet={set} 
-            saving={saving}
-            onEdit={handleEdit} 
-            onClose={() => setEditingSet(null)} 
-            onSave={onSave} 
-            onDelete={onDelete}/>
-        )}
-      </ol>
-    </div>
+    <ol className="workout-sets-list">
+      {workoutExercise.sets.map((set, index) => 
+        <WorkoutSetRow 
+          key={set.id} 
+          index={index} 
+          editingSet={editingSet}
+          workoutSet={set} 
+          saving={saving}
+          onEdit={handleEdit} 
+          onClose={() => setEditingSet(null)} 
+          onSave={onSave} 
+          onDelete={onDelete}/>
+      )}
+    </ol>
   )
 }

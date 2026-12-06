@@ -2,7 +2,7 @@ import { useExercises } from "../../hooks/useExercises";
 import { ExerciseForm } from "./ExerciseForm";
 import { ExercisesList } from "./ExercisesList";
 
-export const ExerciseView = () => {
+export const ExercisesView = () => {
   const { exercises, loading, error, addExercise, reload, removeExercise, editExercise } = useExercises();
   
   let content;
@@ -19,12 +19,9 @@ export const ExerciseView = () => {
   else content = <ExercisesList exercises={exercises} onDelete={removeExercise} onEdit={editExercise}/>;
   
   return (
-    <div className="exercise-view">
-      <h1>Список упражнений</h1>
-      <div className="exercise-view__content">
-        <ExerciseForm submitLabel="Создать" onSubmit={addExercise}/>
-        {content}
-      </div>
+    <div className="exercises-view">
+      <ExerciseForm submitLabel="Создать" onSubmit={addExercise}/>
+      {content}
     </div>
   )
 }

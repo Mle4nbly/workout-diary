@@ -16,12 +16,9 @@ export const WorkoutView = ({ id }: { id: string }) => {
   else if (notFound || !workout) content = <WorkoutNotFound />
 
   else content = <>
-    <h1>{workout.name}</h1>
-    <div className="workout-view__content">
-      <WorkoutHeader workout={workout}/>
-      <WorkoutExercisesSection workout={workout} saving={saving} onSave={saveWorkout}/>
-      <WorkoutActions workout={workout} saving={saving} onSave={saveWorkout}/>
-    </div>
+    <WorkoutHeader workout={workout}/>
+    <WorkoutExercisesSection workout={workout} saving={saving} onSave={saveWorkout}/>
+    <WorkoutActions workout={workout} saving={saving} onSave={saveWorkout}/>
   </>
 
   return (

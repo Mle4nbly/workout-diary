@@ -49,7 +49,9 @@ export const WorkoutExercisesSection = ({ workout, saving, onSave }: {
   return (
     <section className="workout-exercises-section">
       <h2>Список упражнений</h2>
-      {content}
+      <div className="workout-exercises-section__content">
+        {content}
+      </div>
     </section>
   )
 }
